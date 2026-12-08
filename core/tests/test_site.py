@@ -1,0 +1,223 @@
+"""Regras de negócio do site, conferidas antes de cada publicação.
+
+Rodar com: python manage.py test
+
+O conteúdo vem do criar_estrutura (6 projetos e 3 posts do protótipo). Cada
+teste acrescenta o que precisa e tudo é desfeito ao fim dele. As imagens vão
+para uma pasta temporária, nunca para o media/ de verdade.
+"""
+import datetime as dt
+import shutil
+import tempfile
+from io import StringIO
+from pathlib import Path
+
+from django.conf import settings
+from django.core.management import CommandError, call_command
+from django.test import TestCase, override_settings
+from wagtail.images import get_image_model
+from wagtail.models import Locale
+from wagtail_localize.models import StringSegment, TranslationSource
+
+from blog.models import BlogIndexPage, PostPage
+from core.choices import PROJECT_CATEGORIES
+from core.models import PostCategory
+from home.models import HOME_LATEST_POSTS, HOME_PROJECTS_PER_FILTER, HomePage
+from projects.models import ProjectCategory, ProjectIndexPage, ProjectPage
+
+MEDIA_TMP = tempfile.mkdtemp(prefix="portfolio-test-media-")
+SITE_URL = "https://arthurcarvalho.me"
+
+
+def tearDownModule():
+    shutil.rmtree(MEDIA_TMP, ignore_errors=True)
+
+
+@override_settings(MEDIA_ROOT=MEDIA_TMP)
+class SiteTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("criar_estrutura", stdout=StringIO())
+        cls.home = HomePage.objects.get(locale__language_code="pt-br")
+        cls.projects_index = ProjectIndexPage.objects.get()
+        cls.blog_index = BlogIndexPage.objects.get()
+        cls.cover = get_image_model().objects.first()
+
+    # ------------------------------------------------------------ ajudantes
+
+    def add_project(self, slug, date, categories, body=()):
+        page = ProjectPage(
+            title=f"Projeto {slug}", slug=slug, summary="Resumo.", date=date,
+            status="concluido", stack="Python", problem="Problema.", approach="a\nb",
+            cover=self.cover, body=list(body),
+        )
+        page.category_items = [
+            ProjectCategory(category=c, sort_order=i) for i, c in enumerate(categories)
+        ]
+        self.projects_index.add_child(instance=page)
+        page.save_revision().publish()
+        return page
+
+    def add_post(self, slug, date):
+        page = PostPage(
+            title=f"Post {slug}", slug=slug, summary="Resumo.", date=date,
+            category=PostCategory.objects.first(), cover=self.cover,
+        )
+        self.blog_index.add_child(instance=page)
+        page.save_revision().publish()
+        return page
+
+    def set_body(self, page, body):
+        page.body = body
+        page.save_revision().publish()
+        return ProjectPage.objects.get(pk=page.pk)
+
+    def translate_home(self):
+        """Publica a home em inglês, como o wagtail-localize faria na Fase 8."""
+        en = self.home.copy_for_translation(Locale.objects.get(language_code="en"))
+        en.save_revision().publish()
+        return en
+
+    # ------------------------------------------------------------ testes
+
+    def test_home_lists(self):
+        # Além dos 6 do protótipo: um projeto de ML mais novo que todos e cinco
+        # mais antigos, para ML passar de 6 e o corte por filtro aparecer.
+        self.add_project("ml-novo", dt.date(2027, 1, 1), ["ml"])
+        for i in range(5):
+            self.add_project(f"ml-antigo-{i}", dt.date(2020, 1, i + 1), ["ml"])
+        self.add_post("post-novo", dt.date(2027, 1, 1))
+
+        resp = self.client.get("/")
+        home_projects = resp.context["home_projects"]
+
+        dates = [p.date for p in home_projects]
+        self.assertEqual(dates, sorted(dates, reverse=True), "home_projects fora de ordem")
+
+        # O JS mostra, em cada filtro, os primeiros 6 cards que combinam.
+        # Eles têm de ser os 6 mais recentes daquele filtro.
+        everything = ProjectPage.objects.live().order_by("-date", "-pk")
+        filters = {"todos": everything}
+        for slug, _label in PROJECT_CATEGORIES:
+            filters[slug] = everything.filter(category_items__category=slug).distinct()
+        for slug, queryset in filters.items():
+            with self.subTest(filtro=slug):
+                shown = [p.slug for p in home_projects if slug == "todos" or slug in p.categories]
+                expected = [p.slug for p in queryset[:HOME_PROJECTS_PER_FILTER]]
+                self.assertEqual(shown[:HOME_PROJECTS_PER_FILTER], expected)
+
+        # Os 4 projetos de ML mais antigos não estão entre os 6 de nenhum filtro.
+        slugs = {p.slug for p in home_projects}
+        for i in range(4):
+            self.assertNotIn(f"ml-antigo-{i}", slugs)
+        self.assertContains(resp, "data-project-card=", count=len(home_projects))
+
+        latest = [p.slug for p in resp.context["latest_posts"]]
+        expected_posts = PostPage.objects.live().order_by("-date", "-pk")[:HOME_LATEST_POSTS]
+        self.assertEqual(len(latest), 3)
+        self.assertEqual(latest, [p.slug for p in expected_posts])
+        self.assertEqual(latest[0], "post-novo")
+
+    def test_pagination(self):
+        # 6 projetos: 5 na primeira página, 1 na segunda.
+        resp = self.client.get("/projetos/")
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(len(resp.context["pagina"].object_list), 5)
+
+        resp = self.client.get("/projetos/pagina/2/")
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(len(resp.context["pagina"].object_list), 1)
+
+        for url in ["/projetos/pagina/3/", "/projetos/pagina/1/", "/blog/pagina/2/"]:
+            with self.subTest(url=url):
+                self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_article_flags(self):
+        project = ProjectPage.objects.get(slug="olist")
+        self.assertFalse(project.has_article)
+        self.assertNotContains(self.client.get("/sitemap.xml"), "/projetos/olist/")
+
+        # 400 palavras de texto = 2 min. As 2000 do código não contam.
+        project = self.set_body(project, [
+            ("text", "<p>" + " ".join(["palavra"] * 400) + "</p>"),
+            ("code", {"language": "python", "code": " ".join(["x"] * 2000)}),
+        ])
+        self.assertTrue(project.has_article)
+        self.assertEqual(project.reading_time, 2)
+        self.assertContains(self.client.get("/sitemap.xml"), f"{SITE_URL}/projetos/olist/")
+
+        # Só código: mínimo de 1 minuto.
+        project = self.set_body(project, [("code", {"language": "python", "code": "x = 1"})])
+        self.assertEqual(project.reading_time, 1)
+
+    def test_i18n_urls(self):
+        self.translate_home()
+
+        pt = self.client.get("/")
+        self.assertContains(pt, '<html lang="pt-BR">')
+        self.assertEqual(pt.context["page"].locale.language_code, "pt-br")
+
+        en = self.client.get("/en/")
+        self.assertContains(en, '<html lang="en">')
+        self.assertEqual(en.context["page"].locale.language_code, "en")
+
+        sitemap = self.client.get("/sitemap.xml")
+        self.assertContains(sitemap, f'hreflang="pt-br" href="{SITE_URL}/"')
+        self.assertContains(sitemap, f'hreflang="en" href="{SITE_URL}/en/"')
+
+    def test_code_not_translated(self):
+        code = 'import pandas as pd\ndf = pd.read_csv("vendas.csv")\nprint(df.shape)'
+        project = self.set_body(ProjectPage.objects.get(slug="olist"), [
+            ("text", "<p>Texto que vai para a tradução.</p>"),
+            ("code", {"language": "python", "code": code}),
+        ])
+
+        source, _created = TranslationSource.get_or_create_from_instance(project)
+        strings = [
+            s.string.data
+            for s in StringSegment.objects.filter(source=source).select_related("string")
+        ]
+
+        # Controle: o texto comum é extraído; senão o teste passaria à toa.
+        self.assertIn("Texto que vai para a tradução.", strings)
+        self.assertFalse([s for s in strings if "read_csv" in s], "código foi para a tradução")
+        self.assertNotIn(project.stack, strings)
+        for tech in project.stack_list:
+            self.assertNotIn(tech, strings)
+
+    def test_export(self):
+        self.translate_home()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "build"
+            with self.static_with_css(tmp):
+                call_command("exportar_site", saida=str(out), stdout=StringIO())
+
+            for name in ["index.html", "en/index.html", "404.html", "robots.txt",
+                         "sitemap.xml", "projetos/pagina/2/index.html"]:
+                with self.subTest(arquivo=name):
+                    self.assertTrue((out / name).is_file())
+            self.assertFalse(list(out.rglob("original_images")))
+            self.assertIn(f"Sitemap: {SITE_URL}/sitemap.xml", (out / "robots.txt").read_text())
+
+    def test_export_fails_on_broken_link(self):
+        self.set_body(ProjectPage.objects.get(slug="olist"), [
+            ("text", '<p><a href="/pagina-que-nao-existe/">link quebrado</a></p>'),
+        ])
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.static_with_css(tmp), self.assertRaisesMessage(
+                CommandError, "projetos/olist/index.html -> /pagina-que-nao-existe/"
+            ):
+                call_command("exportar_site", saida=str(Path(tmp) / "build"), stdout=StringIO())
+
+    def static_with_css(self, tmp):
+        """static/ com um site.css garantido.
+
+        O site.css é gerado pelo Tailwind e fica fora do Git. Num clone novo ele
+        não existe, e a checagem de links da exportação acusaria a falta dele.
+        """
+        static = Path(tmp) / "static"
+        shutil.copytree(Path(settings.BASE_DIR) / "static", static)
+        css = static / "css" / "site.css"
+        if not css.exists():
+            css.write_text("", encoding="utf-8")
+        return override_settings(STATICFILES_DIRS=[static])
