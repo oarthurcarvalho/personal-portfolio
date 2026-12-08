@@ -1,11 +1,12 @@
 import re
 
 from django import template
+from django.conf import settings
 from django.template.loader import render_to_string
 from django.utils.html import format_html_join
 from django.utils.safestring import mark_safe
 from markdown_it import MarkdownIt
-from wagtail.models import Site
+from wagtail.models import Locale, Page, Site
 
 register = template.Library()
 
@@ -20,6 +21,41 @@ def home_url():
     if site is None:
         return "/"
     return site.root_page.localized.url or "/"
+
+
+@register.simple_tag(takes_context=True)
+def language_links(context):
+    """Links do seletor PT | EN, um por idioma com home publicada.
+
+    A url é a tradução publicada da página atual; sem ela, a home do idioma.
+    Um idioma sem home publicada fica de fora, para o site exportado não ter
+    link quebrado. Com um idioma só, o template esconde o seletor.
+    """
+    site = Site.objects.select_related("root_page").filter(is_default_site=True).first()
+    if site is None:
+        return []
+    page = context.get("page")
+    active = Locale.get_active()
+    links = []
+    for code, name in settings.WAGTAIL_CONTENT_LANGUAGES:
+        locale = Locale.objects.filter(language_code=code).first()
+        if locale is None:
+            continue
+        target = page.get_translation_or_none(locale) if isinstance(page, Page) else None
+        if target is None or not target.live:
+            target = site.root_page.get_translation_or_none(locale)
+        if target is None or not target.live:
+            continue
+        pt = code.startswith("pt")
+        links.append({
+            "code": code,
+            "short": "PT" if pt else "EN",
+            "title": name,
+            "lang": "pt-BR" if pt else "en",
+            "url": target.url,
+            "active": locale.pk == active.pk,
+        })
+    return links
 
 
 @register.filter

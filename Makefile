@@ -25,7 +25,7 @@ css:
 test:
 	$(PYTHON) manage.py test
 
-exportar:
+exportar: css
 	$(PYTHON) manage.py exportar_site --saida build
 
 publicar:
