@@ -1,0 +1,4 @@
+{% load portfolio_tags %}<figure>
+  <div class="table-wrap">{{ value.markdown|markdown_table }}</div>
+  {% if value.caption %}<figcaption>{{ value.caption }}</figcaption>{% endif %}
+</figure>

@@ -1,5 +1,11 @@
 {% extends "base.html" %}
-
+{% comment %}PROVISÓRIO (Fase 3): só para a prévia do admin. A Fase 4 troca pelo index.html do protótipo.{% endcomment %}
 {% block content %}
-<h1>{{ page.title }}</h1>
+<main id="conteudo" class="mx-auto w-full max-w-site px-5 pb-24 pt-10 md:px-10">
+  <h1 class="font-display text-4xl font-extrabold text-snow">{{ page.hero_title }} <span class="text-accent">{{ page.hero_highlight }}</span></h1>
+  <h2 class="mt-10 font-display text-2xl font-bold text-snow">Projetos ({{ home_projects|length }})</h2>
+  <ul class="mt-4 space-y-2">{% for p in home_projects %}<li><a class="text-snow hover:text-accent" href="{{ p.url }}">{{ p.title }}</a> · {{ p.categories|join:" " }} · {{ p.date }}</li>{% endfor %}</ul>
+  <h2 class="mt-10 font-display text-2xl font-bold text-snow">Posts</h2>
+  <ul class="mt-4 space-y-2">{% for p in latest_posts %}<li><a class="text-snow hover:text-accent" href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+</main>
 {% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% comment %}PROVISÓRIO (Fase 3): só para a prévia do admin. A Fase 4 troca por projetos.html do protótipo.{% endcomment %}
+{% block content %}
+<main id="conteudo" class="mx-auto w-full max-w-5xl px-5 pb-24 pt-10">
+  <h1 class="font-display text-4xl font-extrabold text-snow">{{ page.title }}</h1>
+  <p class="mt-4">{{ page.intro }}</p>
+  <ul class="mt-8 space-y-3">{% for p in pagina.object_list %}<li><a class="text-snow hover:text-accent" href="{{ p.url }}">{{ p.title }}</a> · {{ p.date }}</li>{% endfor %}</ul>
+  <p class="mt-8">{% for n, url in pages %}<a href="{{ url }}"{% if n == pagina.number %} aria-current="page" class="text-accent"{% endif %}>{{ n }}</a> {% endfor %}</p>
+</main>
+{% endblock %}

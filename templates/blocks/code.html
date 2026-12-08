@@ -1,0 +1,4 @@
+{% load i18n portfolio_tags %}<div class="code-block">
+  <div class="code-head"><span>{% if value.language == "plaintext" %}{% trans "código" %}{% elif value.language == "xml" %}html{% else %}{{ value.language }}{% endif %}</span>
+    <button type="button" data-copy class="code-copy">{% icon "copiar" size=14 %}<span>{% trans "Copiar" %}</span></button></div>
+  <pre><code class="hljs language-{{ value.language }}">{{ value.code }}</code></pre></div>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% comment %}PROVISÓRIO (Fase 3): só para a prévia do admin. A Fase 4 troca pelo artigo do protótipo.{% endcomment %}
+{% block content %}
+<main id="conteudo" class="mx-auto w-full max-w-3xl px-5 pb-24 pt-10">
+  <p class="text-xs font-semibold text-accent">{{ page.primary_category_label }} · {{ page.year }} · {{ page.get_status_display }} · {{ page.reading_time }} min</p>
+  <h1 class="mt-4 font-display text-4xl font-extrabold text-snow">{{ page.title }}</h1>
+  <p class="mt-4">{{ page.summary }}</p>
+  <div class="artigo mt-12">{% for block in page.body %}{% include_block block %}{% empty %}<p>Artigo em breve</p>{% endfor %}</div>
+</main>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% load wagtailimages_tags %}{% image value.left width-1200 format-webp preserve-svg as left %}{% image value.right width-1200 format-webp preserve-svg as right %}
+<figure>
+  <div class="img-pair">
+    <img src="{{ left.url }}" width="{{ left.width }}" height="{{ left.height }}" alt="{{ value.left_alt }}" loading="lazy">
+    <img src="{{ right.url }}" width="{{ right.width }}" height="{{ right.height }}" alt="{{ value.right_alt }}" loading="lazy">
+  </div>
+  {% if value.caption %}<figcaption>{{ value.caption }}</figcaption>{% endif %}
+</figure>
