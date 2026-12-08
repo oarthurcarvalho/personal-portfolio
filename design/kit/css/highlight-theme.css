@@ -1,0 +1,12 @@
+/* Tema do realce de código (combina com a paleta do site) */
+.hljs { color: #E5E5E5; background: transparent; }
+.hljs-comment, .hljs-quote { color: #8C8C8C; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-operator { color: #F59E0B; }
+.hljs-built_in, .hljs-type, .hljs-title.class_ { color: #FCD34D; }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-char.escape_ { color: #A7D7A0; }
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: #F9A8D4; }
+.hljs-title, .hljs-title.function_, .hljs-section, .hljs-name { color: #93C5FD; }
+.hljs-params, .hljs-variable, .hljs-attr, .hljs-property { color: #E5E5E5; }
+.hljs-meta, .hljs-meta .hljs-keyword { color: #C4B5FD; }
+.hljs-deletion { color: #FCA5A5; }
+.hljs-emphasis { font-style: italic; } .hljs-strong { font-weight: 700; }

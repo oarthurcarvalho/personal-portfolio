@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arthur Carvalho — Cientista de Dados</title>
+  <meta name="description" content="Portfólio de Arthur Carvalho, cientista de dados. Projetos de Machine Learning, análise e engenharia de dados com foco em dados públicos.">
+  <meta name="theme-color" content="#161616">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Logos das tecnologias (Devicon, licença MIT) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.18.0/devicon.min.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#161616',     // fundo principal (preto acinzentado)
+            panel: '#1E1E1E',   // cards e rodapé
+            raised: '#262626',  // foto, tags
+            line: '#2E2E2E',    // bordas
+            snow: '#F5F5F5',    // títulos
+            mist: '#A3A3A3',    // parágrafos
+            accent: { DEFAULT: '#F59E0B', soft: '#FBBF24' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+          },
+          maxWidth: { site: '76rem' },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::selection { background: #F59E0B; color: #161616; }
+    :focus-visible { outline: 2px solid #F59E0B; outline-offset: 3px; border-radius: 6px; }
+    body.modal-open { overflow: hidden; }
+  </style>
+</head>
+
+<body class="bg-ink font-sans text-mist antialiased">
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Pular para o conteúdo</a>
+
+  <!-- ============ HEADER ============ -->
+<!--S:header-->
+  <header class="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
+    <nav class="mx-auto flex h-20 max-w-site items-center justify-between px-5 md:px-10" aria-label="Navegação principal">
+      <a href="#inicio" aria-label="Arthur Carvalho, início" class="font-display text-3xl font-extrabold tracking-tighter text-snow">AC<span class="text-accent">.</span></a>
+
+      <div class="hidden items-center gap-8 md:flex">
+        <ul class="flex items-center gap-8 text-sm font-medium">
+          <li><a data-nav href="#sobre" class="transition-colors hover:text-snow data-[active=true]:text-accent">Sobre</a></li>
+          <li><a data-nav href="#skills" class="transition-colors hover:text-snow data-[active=true]:text-accent">Skills</a></li>
+          <li><a data-nav href="#projetos" class="transition-colors hover:text-snow data-[active=true]:text-accent">Projetos</a></li>
+          <li><a data-nav href="#blog" class="transition-colors hover:text-snow data-[active=true]:text-accent">Blog</a></li>
+          <li><a data-nav href="#contato" class="transition-colors hover:text-snow data-[active=true]:text-accent">Contato</a></li>
+        </ul>
+        <div class="flex items-center gap-4 border-l border-line pl-5">
+          <div role="group" aria-label="Idioma" class="flex h-10 items-center rounded-lg border border-line p-1 text-xs font-semibold">
+            <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">EN</button>
+          </div>
+          <div class="flex items-center gap-1">
+          <a href="https://github.com/oarthurcarvalho" target="_blank" rel="noopener" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-lg text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+          <a href="https://www.linkedin.com/in/SEU-USUARIO" target="_blank" rel="noopener" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-lg text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 md:hidden">
+        <div role="group" aria-label="Idioma" class="flex h-11 items-center rounded-lg border border-line p-1 text-xs font-semibold">
+            <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">EN</button>
+          </div>
+      <button id="menu-btn" type="button" class="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-snow md:hidden" aria-controls="menu-mobile" aria-expanded="false" aria-label="Abrir menu">
+        <svg id="icon-open" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="icon-close" aria-hidden="true" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      </div>
+    </nav>
+
+    <div id="menu-mobile" class="hidden border-t border-line bg-ink md:hidden">
+      <ul class="mx-auto flex max-w-site flex-col px-5 py-3 text-base font-medium">
+        <li><a href="#sobre" class="block py-3 text-snow">Sobre</a></li>
+        <li><a href="#skills" class="block py-3 text-snow">Skills</a></li>
+        <li><a href="#projetos" class="block py-3 text-snow">Projetos</a></li>
+        <li><a href="#blog" class="block py-3 text-snow">Blog</a></li>
+        <li><a href="#contato" class="block py-3 text-accent">Contato</a></li>
+      </ul>
+    </div>
+  </header>
+<!--E:header-->
+
+  <main id="conteudo">
+<!--S:hero-->
+    <section id="inicio" class="scroll-mt-20">
+      <div class="mx-auto grid max-w-site items-center gap-12 px-5 py-16 md:grid-cols-[auto_1fr] md:gap-16 md:px-10 md:py-28 lg:gap-24">
+        <div class="flex justify-center">
+          <div class="relative h-56 w-56 sm:h-72 sm:w-72 lg:h-[23rem] lg:w-[23rem]">
+            <div class="absolute inset-0 grid place-items-center rounded-full bg-raised font-display text-7xl font-extrabold text-snow/60" aria-hidden="true">AC</div>
+            <img src="foto-arthur.jpg" alt="Foto de Arthur Carvalho" class="relative h-full w-full rounded-full object-cover" onerror="this.remove()">
+            <span class="absolute bottom-[12%] right-[6%] h-6 w-6 rounded-full border-[5px] border-ink bg-accent" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="text-center md:text-left">
+          <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-snow sm:text-5xl lg:text-[3.75rem]">Olá, eu sou Arthur e sou <span class="text-accent">Cientista de Dados</span></h1>
+          <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed md:mx-0 md:text-lg">Engenheiro eletricista de formação, hoje trabalho como Engenheiro de Dados e BI e construo projetos de Machine Learning de ponta a ponta, da coleta ao modelo publicado. <strong class="font-semibold text-snow">Foco em dados públicos.</strong></p>
+          <div class="mt-9 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+            <a href="#contato" class="inline-flex h-12 items-center rounded-lg bg-accent px-7 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft">Fale comigo</a>
+            <a href="#projetos" class="inline-flex h-12 items-center rounded-lg border border-snow/30 px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">Projetos</a>
+            <a href="curriculo-arthur-carvalho.pdf" download="curriculo-arthur-carvalho.pdf" class="inline-flex h-12 items-center gap-2 px-3 text-sm font-semibold text-mist transition-colors hover:text-accent">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Baixar currículo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">Sobre mim</h2>
+          <p class="mt-4 leading-relaxed">Me formei em Engenharia Elétrica com ênfase em Sistemas Eletrônicos e migrei para Ciência de Dados e Machine Learning. Analisando sinais e circuitos aprendi a modelar sistemas e a desconfiar de resultado bom demais. Hoje aplico isso a dados públicos e abertos, em projetos completos e com código público.</p>
+        </div>
+        <ol class="mt-12 grid gap-5 md:grid-cols-3">
+          <li class="rounded-2xl border border-line bg-panel p-7">
+            <p class="font-display text-sm font-bold text-accent">01 · Formação</p>
+            <h3 class="mt-3 font-display text-lg font-bold text-snow">Engenharia Elétrica</h3>
+            <p class="mt-2 text-sm leading-relaxed">Ênfase em Sistemas Eletrônicos. Base em matemática, sinais, instrumentação e modelagem de sistemas.</p>
+          </li>
+          <li class="rounded-2xl border border-line bg-panel p-7">
+            <p class="font-display text-sm font-bold text-accent">02 · Transição</p>
+            <h3 class="mt-3 font-display text-lg font-bold text-snow">Ciência de Dados e ML</h3>
+            <p class="mt-2 text-sm leading-relaxed">Estudo e projetos próprios em Python, estatística e Machine Learning, com dados públicos como matéria-prima.</p>
+          </li>
+          <li class="rounded-2xl border border-line bg-panel p-7">
+            <p class="font-display text-sm font-bold text-accent">03 · Hoje</p>
+            <h3 class="mt-3 font-display text-lg font-bold text-snow">Engenheiro de Dados e BI</h3>
+            <p class="mt-2 text-sm leading-relaxed">Na Incentivar: views em Athena/Trino sobre S3 e Parquet, dashboards em Power BI e automações em Python.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="skills" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">Skills</h2>
+          <p class="mt-4 leading-relaxed">As linguagens, bibliotecas e ferramentas que uso para levar um projeto da coleta de dados ao deploy.</p>
+        </div>
+        <div class="mx-auto mt-14 max-w-4xl space-y-10">
+          <div>
+            <p class="mb-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-accent">Languages</p>
+            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-python-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Python</li>
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-r-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>R</li>
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><svg aria-hidden="true" class="shrink-0 text-snow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>SQL</li>
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-bash-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Bash</li>
+            </ul>
+          </div>
+          <div>
+            <p class="mb-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-accent">Libraries &amp; ML</p>
+            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-pandas-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Pandas</li>
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-scikitlearn-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Scikit-Learn</li>
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-numpy-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>NumPy</li>
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-matplotlib-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i><i class="devicon-seaborn-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Matplotlib / Seaborn</li>
+            </ul>
+          </div>
+          <div>
+            <p class="mb-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-accent">Technologies &amp; Cloud</p>
+            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-azure-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Azure</li>
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-apacheairflow-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Airflow</li>
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-git-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Git</li>
+              <li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-docker-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Docker</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+<!--E:hero-->
+
+    <section id="projetos" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">Projetos</h2>
+          <p class="mt-4 leading-relaxed">Projetos de ponta a ponta com dados abertos e código público. Clique em um projeto para ver o problema de negócio, a abordagem e os links.</p>
+        </div>
+        <div role="tablist" aria-label="Filtrar projetos" class="-mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
+          <button role="tab" data-filter="todos" aria-selected="true" class="h-10 shrink-0 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">Todos</button>
+          <button role="tab" data-filter="ml" aria-selected="false" class="h-10 shrink-0 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">Machine Learning</button>
+          <button role="tab" data-filter="analise" aria-selected="false" class="h-10 shrink-0 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">Análise de Dados</button>
+          <button role="tab" data-filter="eng" aria-selected="false" class="h-10 shrink-0 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">Engenharia de Dados</button>
+        </div>
+
+        <div class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+<article data-project-card="brawl" data-category="eng ml" data-date="2026-11-20" class="group relative flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line transition-colors group-hover:border-accent/60">
+              <svg aria-hidden="true" class="block h-full w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1C1C1C"/><rect x="28" y="44" width="72" height="52" rx="8" fill="#242424" stroke="#424242" stroke-width="1.5"/><rect x="40" y="56" width="44" height="5" rx="2.5" fill="#424242"/><rect x="40" y="68" width="36" height="5" rx="2.5" fill="#424242"/><rect x="40" y="80" width="28" height="5" rx="2.5" fill="#424242"/><rect x="124" y="44" width="72" height="52" rx="8" fill="#242424" stroke="#424242" stroke-width="1.5"/><rect x="136" y="56" width="44" height="5" rx="2.5" fill="#424242"/><rect x="136" y="68" width="36" height="5" rx="2.5" fill="#424242"/><rect x="136" y="80" width="28" height="5" rx="2.5" fill="#424242"/><rect x="220" y="44" width="72" height="52" rx="8" fill="#242424" stroke="#F59E0B" stroke-width="1.5"/><rect x="232" y="56" width="44" height="5" rx="2.5" fill="#F59E0B"/><rect x="232" y="68" width="36" height="5" rx="2.5" fill="#424242"/><rect x="232" y="80" width="28" height="5" rx="2.5" fill="#424242"/><line x1="102" y1="70" x2="120" y2="70" stroke="#A3A3A3" stroke-width="1.5"/><path d="M115 65 L121 70 L115 75" stroke="#A3A3A3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="70" x2="216" y2="70" stroke="#A3A3A3" stroke-width="1.5"/><path d="M211 65 L217 70 L211 75" stroke="#A3A3A3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="148" r="26" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="3 4"/><circle cx="50" cy="140" r="3.5" fill="#424242"/><circle cx="60" cy="150" r="3.5" fill="#424242"/><circle cx="72" cy="138" r="3.5" fill="#424242"/><circle cx="76" cy="152" r="3.5" fill="#424242"/><circle cx="54" cy="156" r="3.5" fill="#424242"/><circle cx="66" cy="144" r="3.5" fill="#424242"/><circle cx="160" cy="152" r="26" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="3 4"/><circle cx="148" cy="152" r="3.5" fill="#A3A3A3"/><circle cx="158" cy="142" r="3.5" fill="#A3A3A3"/><circle cx="170" cy="150" r="3.5" fill="#A3A3A3"/><circle cx="164" cy="160" r="3.5" fill="#A3A3A3"/><circle cx="152" cy="162" r="3.5" fill="#A3A3A3"/><circle cx="256" cy="146" r="26" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="3 4"/><circle cx="246" cy="140" r="3.5" fill="#F59E0B"/><circle cx="258" cy="150" r="3.5" fill="#F59E0B"/><circle cx="268" cy="138" r="3.5" fill="#F59E0B"/><circle cx="252" cy="156" r="3.5" fill="#F59E0B"/><circle cx="266" cy="154" r="3.5" fill="#F59E0B"/></svg>
+              <div class="absolute inset-0 grid place-items-center bg-ink/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true">
+                <span class="inline-flex items-center gap-2 rounded-full bg-snow px-4 py-2 text-xs font-semibold text-ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ver case</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-accent">Engenharia de Dados</span>
+              <span>2026 · Em andamento</span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold leading-snug text-snow"><button type="button" data-open="brawl" class="text-left transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-accent">Brawl Stars — retenção de jogadores</button></h3>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow"><li class="rounded-full bg-raised px-3 py-1">Airflow</li><li class="rounded-full bg-raised px-3 py-1">PySpark</li><li class="rounded-full bg-raised px-3 py-1">Databricks</li><li class="rounded-full bg-raised px-3 py-1">MLflow</li></ul>
+            <p class="mt-3 text-sm leading-relaxed">Pipeline próprio com painel de ~15 mil jogadores e battlelogs diários para entender e prever o abandono do jogo.</p>
+          </article>
+          <article data-project-card="baywheels" data-category="analise ml" data-date="2026-10-10" class="group relative flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line transition-colors group-hover:border-accent/60">
+              <svg aria-hidden="true" class="block h-full w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1C1C1C"/><line x1="16" y1="0" x2="16" y2="200" stroke="#2B2B2B" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="200" stroke="#2B2B2B" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="200" stroke="#2B2B2B" stroke-width="1"/><line x1="124" y1="0" x2="124" y2="200" stroke="#2B2B2B" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="200" stroke="#2B2B2B" stroke-width="1"/><line x1="196" y1="0" x2="196" y2="200" stroke="#2B2B2B" stroke-width="1"/><line x1="232" y1="0" x2="232" y2="200" stroke="#2B2B2B" stroke-width="1"/><line x1="268" y1="0" x2="268" y2="200" stroke="#2B2B2B" stroke-width="1"/><line x1="304" y1="0" x2="304" y2="200" stroke="#2B2B2B" stroke-width="1"/><line x1="0" y1="20" x2="320" y2="20" stroke="#2B2B2B" stroke-width="1"/><line x1="0" y1="56" x2="320" y2="56" stroke="#2B2B2B" stroke-width="1"/><line x1="0" y1="92" x2="320" y2="92" stroke="#2B2B2B" stroke-width="1"/><line x1="0" y1="128" x2="320" y2="128" stroke="#2B2B2B" stroke-width="1"/><line x1="0" y1="164" x2="320" y2="164" stroke="#2B2B2B" stroke-width="1"/><polyline points="52,164 52,128 124,128 124,56 232,56 232,92 268,92" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><circle cx="52" cy="164" r="7" fill="#A3A3A3" fill-opacity="0.12" stroke="#A3A3A3" stroke-width="1.5"/><circle cx="52" cy="92" r="11" fill="#A3A3A3" fill-opacity="0.12" stroke="#A3A3A3" stroke-width="1.5"/><circle cx="124" cy="128" r="9" fill="#A3A3A3" fill-opacity="0.12" stroke="#A3A3A3" stroke-width="1.5"/><circle cx="160" cy="164" r="6" fill="#A3A3A3" fill-opacity="0.12" stroke="#A3A3A3" stroke-width="1.5"/><circle cx="124" cy="56" r="13" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-width="2"/><circle cx="196" cy="92" r="8" fill="#A3A3A3" fill-opacity="0.12" stroke="#A3A3A3" stroke-width="1.5"/><circle cx="232" cy="56" r="10" fill="#A3A3A3" fill-opacity="0.12" stroke="#A3A3A3" stroke-width="1.5"/><circle cx="268" cy="92" r="15" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-width="2"/><circle cx="268" cy="164" r="7" fill="#A3A3A3" fill-opacity="0.12" stroke="#A3A3A3" stroke-width="1.5"/><circle cx="196" cy="20" r="6" fill="#A3A3A3" fill-opacity="0.12" stroke="#A3A3A3" stroke-width="1.5"/></svg>
+              <div class="absolute inset-0 grid place-items-center bg-ink/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true">
+                <span class="inline-flex items-center gap-2 rounded-full bg-snow px-4 py-2 text-xs font-semibold text-ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ver case</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-accent">Análise de Dados</span>
+              <span>2026 · Em andamento</span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold leading-snug text-snow"><button type="button" data-open="baywheels" class="text-left transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-accent">Bay Wheels — demanda de bikeshare</button></h3>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow"><li class="rounded-full bg-raised px-3 py-1">Python</li><li class="rounded-full bg-raised px-3 py-1">Pandas</li><li class="rounded-full bg-raised px-3 py-1">Airflow</li></ul>
+            <p class="mt-3 text-sm leading-relaxed">Demanda horária e risco de estação vazia ou cheia no bikeshare de São Francisco, para orientar o rebalanceamento.</p>
+          </article>
+          <article data-project-card="olist" data-category="ml" data-date="2026-10-01" class="group relative flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line transition-colors group-hover:border-accent/60">
+              <svg aria-hidden="true" class="block h-full w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1C1C1C"/><line x1="24" y1="52" x2="296" y2="52" stroke="#2B2B2B" stroke-width="1"/><line x1="24" y1="92" x2="296" y2="92" stroke="#2B2B2B" stroke-width="1"/><line x1="24" y1="132" x2="296" y2="132" stroke="#2B2B2B" stroke-width="1"/><line x1="24" y1="172" x2="296" y2="172" stroke="#2B2B2B" stroke-width="1"/><line x1="24" y1="122" x2="296" y2="122" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 5"/><polyline points="32,58 72,66 112,60 152,82 192,94 232,112 268,138 296,152" stroke="#A3A3A3" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="58" r="3.5" fill="#1C1C1C" stroke="#A3A3A3" stroke-width="2"/><circle cx="72" cy="66" r="3.5" fill="#1C1C1C" stroke="#A3A3A3" stroke-width="2"/><circle cx="112" cy="60" r="3.5" fill="#1C1C1C" stroke="#A3A3A3" stroke-width="2"/><circle cx="152" cy="82" r="3.5" fill="#1C1C1C" stroke="#A3A3A3" stroke-width="2"/><circle cx="192" cy="94" r="3.5" fill="#1C1C1C" stroke="#A3A3A3" stroke-width="2"/><circle cx="232" cy="112" r="3.5" fill="#1C1C1C" stroke="#A3A3A3" stroke-width="2"/><circle cx="268" cy="138" r="6" fill="#F59E0B"/><circle cx="296" cy="152" r="6" fill="#F59E0B"/></svg>
+              <div class="absolute inset-0 grid place-items-center bg-ink/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true">
+                <span class="inline-flex items-center gap-2 rounded-full bg-snow px-4 py-2 text-xs font-semibold text-ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ver case</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-accent">Machine Learning</span>
+              <span>2026 · Em andamento</span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold leading-snug text-snow"><button type="button" data-open="olist" class="text-left transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-accent">Olist — churn de vendedores</button></h3>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow"><li class="rounded-full bg-raised px-3 py-1">Python</li><li class="rounded-full bg-raised px-3 py-1">SQL</li><li class="rounded-full bg-raised px-3 py-1">Scikit-Learn</li></ul>
+            <p class="mt-3 text-sm leading-relaxed">Antecipa quais vendedores do marketplace vão parar de vender, para o time de relacionamento agir antes do churn.</p>
+          </article>
+          <article data-project-card="allinsurance" data-category="ml" data-date="2026-09-15" class="group relative flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line transition-colors group-hover:border-accent/60">
+              <svg aria-hidden="true" class="block h-full w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1C1C1C"/><line x1="40" y1="24" x2="40" y2="176" stroke="#2B2B2B" stroke-width="1"/><line x1="80" y1="24" x2="80" y2="176" stroke="#2B2B2B" stroke-width="1"/><line x1="120" y1="24" x2="120" y2="176" stroke="#2B2B2B" stroke-width="1"/><line x1="160" y1="24" x2="160" y2="176" stroke="#2B2B2B" stroke-width="1"/><line x1="200" y1="24" x2="200" y2="176" stroke="#2B2B2B" stroke-width="1"/><line x1="240" y1="24" x2="240" y2="176" stroke="#2B2B2B" stroke-width="1"/><line x1="280" y1="24" x2="280" y2="176" stroke="#2B2B2B" stroke-width="1"/><rect x="40" y="38" width="224" height="12" rx="3" fill="#F59E0B" fill-opacity="1"/><rect x="40" y="60" width="196" height="12" rx="3" fill="#F59E0B" fill-opacity="0.7"/><rect x="40" y="82" width="160" height="12" rx="3" fill="#424242" fill-opacity="1"/><rect x="40" y="104" width="124" height="12" rx="3" fill="#424242" fill-opacity="1"/><rect x="40" y="126" width="92" height="12" rx="3" fill="#424242" fill-opacity="1"/><rect x="40" y="148" width="60" height="12" rx="3" fill="#424242" fill-opacity="1"/><line x1="196" y1="26" x2="196" y2="174" stroke="#A3A3A3" stroke-width="1.5" stroke-dasharray="4 5"/></svg>
+              <div class="absolute inset-0 grid place-items-center bg-ink/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true">
+                <span class="inline-flex items-center gap-2 rounded-full bg-snow px-4 py-2 text-xs font-semibold text-ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ver case</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-accent">Machine Learning</span>
+              <span>2026 · Concluído</span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold leading-snug text-snow"><button type="button" data-open="allinsurance" class="text-left transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-accent">All Insurance — cross-sell de seguro auto</button></h3>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow"><li class="rounded-full bg-raised px-3 py-1">Python</li><li class="rounded-full bg-raised px-3 py-1">Pandas</li><li class="rounded-full bg-raised px-3 py-1">Scikit-Learn</li></ul>
+            <p class="mt-3 text-sm leading-relaxed">Ranqueia clientes do plano de saúde pela chance de comprar seguro auto, para o time de vendas ligar primeiro para quem tem mais propensão.</p>
+          </article>
+          <article data-project-card="poda1746" data-category="analise" data-date="2026-08-01" class="group relative flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line transition-colors group-hover:border-accent/60">
+              <svg aria-hidden="true" class="block h-full w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1C1C1C"/><line x1="24" y1="60" x2="296" y2="60" stroke="#2B2B2B" stroke-width="1"/><line x1="24" y1="100" x2="296" y2="100" stroke="#2B2B2B" stroke-width="1"/><line x1="24" y1="140" x2="296" y2="140" stroke="#2B2B2B" stroke-width="1"/><rect x="32" y="142" width="18" height="26" rx="3" fill="#424242"/><rect x="58" y="110" width="18" height="58" rx="3" fill="#424242"/><rect x="84" y="72" width="18" height="96" rx="3" fill="#424242"/><rect x="110" y="50" width="18" height="118" rx="3" fill="#424242"/><rect x="136" y="64" width="18" height="104" rx="3" fill="#424242"/><rect x="162" y="86" width="18" height="82" rx="3" fill="#424242"/><rect x="188" y="104" width="18" height="64" rx="3" fill="#424242"/><rect x="214" y="120" width="18" height="48" rx="3" fill="#F59E0B"/><rect x="240" y="130" width="18" height="38" rx="3" fill="#F59E0B"/><rect x="266" y="138" width="18" height="30" rx="3" fill="#F59E0B"/><line x1="199" y1="28" x2="199" y2="176" stroke="#A3A3A3" stroke-width="1.5" stroke-dasharray="4 5"/><line x1="24" y1="168" x2="296" y2="168" stroke="#424242" stroke-width="1.5"/></svg>
+              <div class="absolute inset-0 grid place-items-center bg-ink/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true">
+                <span class="inline-flex items-center gap-2 rounded-full bg-snow px-4 py-2 text-xs font-semibold text-ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ver case</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-accent">Análise de Dados</span>
+              <span>2026 · Em breve</span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold leading-snug text-snow"><button type="button" data-open="poda1746" class="text-left transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-accent">1746 — SLA da poda de árvores no Rio</button></h3>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow"><li class="rounded-full bg-raised px-3 py-1">Python</li><li class="rounded-full bg-raised px-3 py-1">Pandas</li><li class="rounded-full bg-raised px-3 py-1">data.rio</li></ul>
+            <p class="mt-3 text-sm leading-relaxed">Os pedidos de poda feitos ao 1746 são atendidos no prazo? Análise do SLA por bairro com dados abertos do data.rio.</p>
+          </article>
+          <article data-project-card="spotify" data-category="eng" data-date="2025-06-01" class="group relative flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line transition-colors group-hover:border-accent/60">
+              <svg aria-hidden="true" class="block h-full w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1C1C1C"/><line x1="24" y1="164" x2="296" y2="164" stroke="#424242" stroke-width="1.5"/><rect x="30" y="126" width="11" height="38" rx="3" fill="#424242"/><circle cx="35.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="53" y="102" width="11" height="62" rx="3" fill="#424242"/><circle cx="58.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="76" y="134" width="11" height="30" rx="3" fill="#424242"/><circle cx="81.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="99" y="80" width="11" height="84" rx="3" fill="#424242"/><circle cx="104.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="122" y="56" width="11" height="108" rx="3" fill="#424242"/><circle cx="127.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="145" y="92" width="11" height="72" rx="3" fill="#424242"/><circle cx="150.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="168" y="68" width="11" height="96" rx="3" fill="#424242"/><circle cx="173.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="191" y="44" width="11" height="120" rx="3" fill="#F59E0B"/><circle cx="196.5" cy="30" r="2.5" fill="#F59E0B"/><rect x="214" y="100" width="11" height="64" rx="3" fill="#424242"/><circle cx="219.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="237" y="76" width="11" height="88" rx="3" fill="#424242"/><circle cx="242.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="260" y="112" width="11" height="52" rx="3" fill="#424242"/><circle cx="265.5" cy="30" r="2.5" fill="#A3A3A3"/><rect x="283" y="88" width="11" height="76" rx="3" fill="#424242"/><circle cx="288.5" cy="30" r="2.5" fill="#A3A3A3"/><line x1="30" y1="30" x2="289" y2="30" stroke="#2B2B2B" stroke-width="1"/></svg>
+              <div class="absolute inset-0 grid place-items-center bg-ink/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true">
+                <span class="inline-flex items-center gap-2 rounded-full bg-snow px-4 py-2 text-xs font-semibold text-ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ver case</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-accent">Engenharia de Dados</span>
+              <span>[ANO] · Em produção</span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold leading-snug text-snow"><button type="button" data-open="spotify" class="text-left transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-accent">Spotify — pipeline de histórico de escuta</button></h3>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow"><li class="rounded-full bg-raised px-3 py-1">Python</li><li class="rounded-full bg-raised px-3 py-1">AWS</li></ul>
+            <p class="mt-3 text-sm leading-relaxed">Coletor do meu histórico de escuta rodando a cada 2 horas na AWS, e o que aprendi sobre custo de banco em nuvem.</p>
+          </article>
+        </div>
+        <p id="empty-state" class="mt-12 hidden text-center">Nenhum projeto nesta categoria ainda.</p>
+        <div class="mt-14 flex justify-center">
+          <a href="projetos.html" class="inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-panel px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">Ver todos os projetos
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+<!--S:blog-->
+    <section id="blog" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">Blog</h2>
+          <p class="mt-4 leading-relaxed">Bastidores dos projetos: decisões, erros e o que aprendi no caminho.</p>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+<article class="relative flex flex-col rounded-2xl border border-line bg-panel p-7 transition-colors hover:border-accent/60">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Machine Learning</p>
+            <h3 class="mt-3 font-display text-lg font-bold leading-snug text-snow">Vazamento de dados em artigos de previsão: revisitando o estudo de Seul com a Bay Wheels</h3>
+            <p class="mt-auto pt-6 text-sm">Em breve</p>
+          </article>
+          <article class="relative flex flex-col rounded-2xl border border-line bg-panel p-7 transition-colors hover:border-accent/60">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Engenharia de Dados</p>
+            <h3 class="mt-3 font-display text-lg font-bold leading-snug text-snow">Montando um painel de 15 mil jogadores de Brawl Stars com Airflow</h3>
+            <p class="mt-auto pt-6 text-sm">Em breve</p>
+          </article>
+          <article class="relative flex flex-col rounded-2xl border border-line bg-panel p-7 transition-colors hover:border-accent/60">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Cloud</p>
+            <h3 class="mt-3 font-display text-lg font-bold leading-snug text-snow">Quando o banco custa mais que o pipeline: lições do meu coletor do Spotify na AWS</h3>
+            <p class="mt-auto pt-6 text-sm">Em breve</p>
+          </article>
+        </div>
+        <div class="mt-14 flex justify-center">
+          <a href="blog.html" class="inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-panel px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">Ver todos os posts
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+<!--E:blog-->
+
+    <section id="contato" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">Contato</h2>
+          <p class="mt-4 leading-relaxed">Quer conversar sobre dados, um projeto ou uma vaga? Me escreva por aqui.</p>
+        </div>
+        <form id="contact-form" novalidate class="mx-auto mt-10 max-w-2xl">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="nome" class="sr-only">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400"></div>
+            <div><label for="email" class="sr-only">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="Seu e-mail" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400"></div>
+            <div><label for="empresa" class="sr-only">Empresa (opcional)</label><input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Empresa (opcional)" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none"></div>
+            <div><label for="assunto" class="sr-only">Assunto</label><input id="assunto" name="assunto" type="text" placeholder="Assunto" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none"></div>
+          </div>
+          <label for="mensagem" class="sr-only">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="6" required placeholder="Sua mensagem" class="mt-4 w-full resize-y rounded-xl border border-line bg-panel px-4 py-3 text-snow placeholder:text-mist focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400"></textarea>
+          <div class="mt-6 flex flex-col items-center gap-4">
+            <button type="submit" class="inline-flex h-12 items-center gap-2 rounded-lg bg-accent px-8 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft disabled:opacity-60">Enviar mensagem
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <p id="form-status" role="status" aria-live="polite" class="min-h-5 text-sm"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+<!--S:footer-->
+  <footer class="border-t border-line bg-panel">
+    <div class="mx-auto flex max-w-site flex-col items-center gap-5 px-5 py-12 text-center text-sm">
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/oarthurcarvalho" target="_blank" rel="noopener" aria-label="GitHub" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+        <a href="https://www.linkedin.com/in/SEU-USUARIO" target="_blank" rel="noopener" aria-label="LinkedIn" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a data-email href="mailto:seu-email@exemplo.com" aria-label="E-mail" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      </div>
+      <p>Feito com HTML, Tailwind CSS e JavaScript por <span class="font-semibold text-snow">Arthur Carvalho</span></p>
+      <p>© 2026 Arthur Carvalho · Cientista de Dados</p>
+    </div>
+  </footer>
+<!--E:footer-->
+
+  <!-- ============ MODAL DO CASE ============ -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div data-close class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-line bg-panel sm:rounded-2xl">
+      <div id="modal-cover" class="aspect-[16/7] overflow-hidden border-b border-line"></div>
+      <button id="modal-close" type="button" aria-label="Fechar" class="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-line bg-ink/90 text-snow transition-colors hover:border-accent hover:text-accent">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="p-6 md:p-8">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span id="modal-cat" class="rounded-full bg-accent/15 px-3 py-1 text-accent"></span>
+          <span id="modal-year" class="rounded-full bg-raised px-3 py-1 text-snow"></span>
+          <span id="modal-status" class="rounded-full bg-raised px-3 py-1 text-mist"></span>
+        </div>
+        <h3 id="modal-title" class="mt-4 font-display text-2xl font-bold tracking-tight text-snow md:text-3xl"></h3>
+        <h4 class="mt-8 text-xs font-semibold uppercase tracking-[0.14em] text-accent">O problema</h4>
+        <p id="modal-problem" class="mt-2 leading-relaxed"></p>
+        <h4 class="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-accent">Abordagem</h4>
+        <ul id="modal-approach" class="mt-2 space-y-2 leading-relaxed"></ul>
+        <h4 class="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-accent">Stack</h4>
+        <ul id="modal-stack" class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow"></ul>
+        <div id="modal-links" class="mt-8 flex flex-wrap gap-3 border-t border-line pt-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================
+       CONFIGURAÇÃO — edite aqui
+       ========================================================== */
+    const CONFIG = {
+      email: 'seu-email@exemplo.com',   // seu e-mail real
+      formEndpoint: '',                  // opcional: ex. 'https://formspree.io/f/xxxxxxx'. Vazio = abre o app de e-mail
+      github: 'https://github.com/oarthurcarvalho',
+    };
+    /* Artigos: crie artigos/<slug>.md e preencha "article" com o <slug> no projeto abaixo.
+       O botão "Ler artigo completo" do modal abre artigo.html?p=<slug>. */
+
+    const PROJECTS = {
+  "brawl": {
+    "title": "Brawl Stars — retenção de jogadores",
+    "cat": "Engenharia de Dados",
+    "year": "2026",
+    "status": "Em andamento",
+    "problem": "Jogos mobile vivem de retenção. O projeto monta uma base própria para entender quem abandona o jogo e quando, segmentando jogadores por nível.",
+    "approach": [
+      "Coletores próprios da API oficial, orquestrados no Airflow 2 com DAG semanal do painel de jogadores.",
+      "Painel de cerca de 15 mil jogadores de rankings e clubes de Brasil, Argentina, Portugal e Europa, classificados em iniciante, intermediário e top.",
+      "Coleta diária de battlelogs por cerca de 6 meses para rotular o churn.",
+      "Próxima fase no Databricks: PySpark, Delta Lake, KMeans e MLflow."
+    ],
+    "stack": [
+      "Python",
+      "Airflow",
+      "PySpark",
+      "Databricks",
+      "MLflow"
+    ],
+    "repo": "https://github.com/oarthurcarvalho/brawl-stars",
+    "demo": "",
+    "article": ""
+  },
+  "baywheels": {
+    "title": "Bay Wheels — demanda de bikeshare",
+    "cat": "Análise de Dados",
+    "year": "2026",
+    "status": "Em andamento",
+    "problem": "Estações vazias ou lotadas geram viagens perdidas e custo de rebalanceamento. São dois modelos: risco de estação vazia ou cheia e previsão de demanda horária por estação.",
+    "approach": [
+      "Coleta de viagens, status das estações e clima do sistema de São Francisco.",
+      "Inspirado no artigo de Seul (IET ITS, 2020), com atenção a variáveis que vazam informação do alvo."
+    ],
+    "stack": [
+      "Python",
+      "Pandas",
+      "Airflow"
+    ],
+    "repo": "https://github.com/oarthurcarvalho/bay-wheels-bikeshare",
+    "demo": "",
+    "article": ""
+  },
+  "olist": {
+    "title": "Olist — churn de vendedores",
+    "cat": "Machine Learning",
+    "year": "2026",
+    "status": "Em andamento",
+    "problem": "Vendedores que deixam de vender reduzem a oferta do marketplace. O objetivo é identificar com antecedência quais vendedores têm maior risco de churn, para que o time de relacionamento aja antes.",
+    "approach": [
+      "Modelo de classificação de churn já treinado.",
+      "Próximos passos: EDA documentada, README e deploy."
+    ],
+    "stack": [
+      "Python",
+      "SQL",
+      "Scikit-Learn"
+    ],
+    "repo": "https://github.com/oarthurcarvalho/olist-ml-models",
+    "demo": "",
+    "article": ""
+  },
+  "allinsurance": {
+    "title": "All Insurance — cross-sell de seguro auto",
+    "cat": "Machine Learning",
+    "year": "2026",
+    "status": "Concluído",
+    "problem": "A seguradora quer oferecer seguro auto para os clientes do plano de saúde, mas o time de vendas tem capacidade limitada de ligações. O modelo ordena a base pela chance de aceitar a oferta, para que as ligações comecem por quem tem mais propensão.",
+    "approach": [
+      "Classificação binária do interesse no seguro auto.",
+      "Lista de clientes ordenada por propensão para priorizar o time comercial.",
+      "Código e notebooks públicos no GitHub."
+    ],
+    "stack": [
+      "Python",
+      "Pandas",
+      "Scikit-Learn"
+    ],
+    "repo": "https://github.com/oarthurcarvalho/all-insurance",
+    "demo": "",
+    "article": "all-insurance"
+  },
+  "poda1746": {
+    "title": "1746 — SLA da poda de árvores no Rio",
+    "cat": "Análise de Dados",
+    "year": "2026",
+    "status": "Em breve",
+    "problem": "Os pedidos de poda de árvore feitos ao 1746, a central de atendimento da Prefeitura do Rio, são atendidos dentro do prazo? Onde e em que época do ano o SLA estoura?",
+    "approach": [
+      "Dados abertos do data.rio.",
+      "Análise do tempo de atendimento por bairro e período."
+    ],
+    "stack": [
+      "Python",
+      "Pandas",
+      "data.rio"
+    ],
+    "repo": "",
+    "demo": "",
+    "article": ""
+  },
+  "spotify": {
+    "title": "Spotify — pipeline de histórico de escuta",
+    "cat": "Engenharia de Dados",
+    "year": "[ANO]",
+    "status": "Em produção",
+    "problem": "Guardar meu próprio histórico de escuta de forma contínua e usá-lo como laboratório de engenharia de dados em nuvem.",
+    "approach": [
+      "Coleta automática a cada 2 horas na AWS.",
+      "Lição de arquitetura: o custo chegou a cerca de R$ 100 por mês, a maior parte vinda do banco de dados."
+    ],
+    "stack": [
+      "Python",
+      "AWS"
+    ],
+    "repo": "",
+    "demo": "",
+    "article": ""
+  }
+};
+
+    /* ---------- utilitários ---------- */
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    $$('[data-email]').forEach((a) => (a.href = 'mailto:' + CONFIG.email));
+
+    /* ---------- idioma (PT | EN) ----------
+       Por enquanto só guarda a escolha e marca o botão ativo.
+       A tradução do conteúdo entra com o i18n do Django (/pt-br/ e /en/). */
+    function setLang(l) {
+      $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+      try { localStorage.setItem('idioma', l); } catch {}
+    }
+    $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    try { setLang(localStorage.getItem('idioma') || 'pt'); } catch { setLang('pt'); }
+
+    /* ---------- menu mobile ---------- */
+    const menuBtn = $('#menu-btn');
+    const menu = $('#menu-mobile');
+    function setMenu(open) {
+      menu.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      $('#icon-open').classList.toggle('hidden', open);
+      $('#icon-close').classList.toggle('hidden', !open);
+    }
+    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && setMenu(false));
+
+    /* ---------- link ativo no header ---------- */
+    const navLinks = $$('[data-nav]');
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => (a.dataset.active = String(a.getAttribute('href') === '#' + en.target.id)));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['sobre', 'skills', 'projetos', 'blog', 'contato'].forEach((id) => spy.observe(document.getElementById(id)));
+
+    /* ---------- filtro de projetos ---------- */
+    const tabs = $$('[data-filter]');
+    const cards = $$('[data-project-card]');
+    const MAX_HOME = 6; // projetos exibidos na página inicial por filtro
+    function applyFilter(filter) {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.filter === filter)));
+      let visible = 0;
+      cards.forEach((c) => {
+        const match = filter === 'todos' || c.dataset.category.split(' ').includes(filter);
+        const show = match && visible < MAX_HOME; // os cards já vêm do mais recente para o mais antigo
+        c.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      $('#empty-state').classList.toggle('hidden', visible > 0);
+    }
+    applyFilter('todos');
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => applyFilter(t.dataset.filter));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        applyFilter(next.dataset.filter);
+      });
+    });
+
+    /* ---------- modal ---------- */
+    const modal = $('#modal');
+    let lastFocus = null;
+    const linkBtn = (href, label, primary) =>
+      `<a href="${esc(href)}" target="_blank" rel="noopener" class="inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors ${primary ? 'bg-accent text-ink hover:bg-accent-soft' : 'border border-line text-snow hover:border-accent hover:text-accent'}">${esc(label)}
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>`;
+    const articleBtn = (slug) =>
+      `<a href="artigo.html?p=${encodeURIComponent(slug)}" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-5 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">Ler artigo completo
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>`;
+    const pending = (label) =>
+      `<span class="inline-flex h-11 items-center rounded-lg border border-dashed border-line px-5 text-sm font-medium">${esc(label)}</span>`;
+
+    function openModal(id, trigger) {
+      const p = PROJECTS[id];
+      if (!p) return;
+      lastFocus = trigger || document.activeElement;
+      $('#modal-title').textContent = p.title;
+      $('#modal-cat').textContent = p.cat;
+      $('#modal-year').textContent = p.year;
+      $('#modal-status').textContent = p.status;
+      $('#modal-problem').textContent = p.problem;
+      $('#modal-approach').innerHTML = p.approach
+        .map((a) => `<li class="flex gap-3"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span><span>${esc(a)}</span></li>`).join('');
+      $('#modal-stack').innerHTML = p.stack
+        .map((s) => `<li class="rounded-full bg-raised px-3 py-1.5">${esc(s)}</li>`).join('');
+      $('#modal-links').innerHTML =
+        (p.repo ? linkBtn(p.repo, 'Ver no GitHub', true) : linkBtn(CONFIG.github, 'Perfil no GitHub', true)) +
+        (p.article ? articleBtn(p.article) : pending('Artigo em breve')) +
+        (p.demo ? linkBtn(p.demo, 'Demo', false) : '');
+      const cover = $(`[data-project-card="${id}"] svg`);
+      $('#modal-cover').replaceChildren(cover ? cover.cloneNode(true) : '');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('modal-open');
+      $('#modal-close').focus();
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('modal-open');
+      if (lastFocus) lastFocus.focus();
+    }
+    $$('[data-open]').forEach((b) => b.addEventListener('click', () => openModal(b.dataset.open, b)));
+    $('#modal-close').addEventListener('click', closeModal);
+    $('[data-close]', modal).addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Tab') {
+        const f = $$('a[href], button', modal).filter((el) => el.offsetParent !== null);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+
+    /* ---------- formulário de contato ---------- */
+    const form = $('#contact-form');
+    const statusEl = $('#form-status');
+    function setStatus(msg, ok) {
+      statusEl.textContent = msg;
+      statusEl.className = 'min-h-5 text-sm ' + (ok ? 'text-accent' : 'text-red-300');
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '');
+      $('#nome').setAttribute('aria-invalid', String(!data.nome.trim()));
+      $('#email').setAttribute('aria-invalid', String(!emailOk));
+      $('#mensagem').setAttribute('aria-invalid', String(!data.mensagem.trim()));
+      if (!data.nome.trim() || !data.mensagem.trim() || !emailOk) {
+        setStatus('Preencha nome, um e-mail válido e a mensagem.', false);
+        return;
+      }
+      const submit = $('button[type="submit"]', form);
+      submit.disabled = true;
+      try {
+        if (CONFIG.formEndpoint) {
+          const res = await fetch(CONFIG.formEndpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error();
+          form.reset();
+          setStatus('Mensagem enviada. Obrigado!', true);
+        } else {
+          const subject = encodeURIComponent(data.assunto.trim() || 'Contato pelo portfólio — ' + data.nome);
+          const body = encodeURIComponent(`${data.mensagem}\n\n${data.nome} · ${data.email}${data.empresa ? ' · ' + data.empresa : ''}`);
+          window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+          setStatus('Abrindo seu app de e-mail…', true);
+        }
+      } catch {
+        setStatus('Não foi possível enviar agora. Tente pelo e-mail no rodapé.', false);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

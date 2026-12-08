@@ -1,0 +1,28 @@
+/* Tokens do portfólio Arthur Carvalho — use em CSS puro ou junto com o Tailwind */
+:root {
+  /* cores */
+  --color-ink: #161616;          /* fundo principal */
+  --color-panel: #1E1E1E;        /* cards, campos, rodapé */
+  --color-raised: #262626;       /* tags, chips, estado ativo */
+  --color-line: #2E2E2E;         /* bordas */
+  --color-snow: #F5F5F5;         /* títulos */
+  --color-mist: #A3A3A3;         /* parágrafos */
+  --color-accent: #F59E0B;       /* destaque */
+  --color-accent-soft: #FBBF24;  /* hover do destaque */
+
+  /* fontes */
+  --font-display: "Plus Jakarta Sans", Inter, ui-sans-serif, sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* raios */
+  --radius-button: 8px;
+  --radius-media: 12px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+
+  /* layout */
+  --max-width: 1216px;
+  --header-height: 80px;
+  --article-width: 768px;
+}

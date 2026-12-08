@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artigo — Arthur Carvalho</title>
+  <meta name="description" content="Artigo de projeto do portfólio de Arthur Carvalho, cientista de dados.">
+  <meta name="theme-color" content="#161616">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Markdown -> HTML (marked) e realce de sintaxe (highlight.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#161616', panel: '#1E1E1E', raised: '#262626', line: '#2E2E2E', snow: '#F5F5F5', mist: '#A3A3A3',
+            accent: { DEFAULT: '#F59E0B', soft: '#FBBF24' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          maxWidth: { site: '76rem' },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    /* Estilo do conteúdo do artigo (Markdown renderizado) */
+    .artigo { @apply text-base leading-8 text-mist md:text-[1.0625rem]; }
+    .artigo > * + * { @apply mt-6; }
+    .artigo h2 { @apply mt-16 scroll-mt-28 font-display text-2xl font-bold tracking-tight text-snow md:text-3xl; }
+    .artigo h3 { @apply mt-12 scroll-mt-28 font-display text-xl font-bold text-snow; }
+    .artigo h4 { @apply mt-10 font-display text-lg font-semibold text-snow; }
+    .artigo h2 + *, .artigo h3 + *, .artigo h4 + * { @apply mt-4; }
+    .artigo a { @apply text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent; }
+    .artigo strong { @apply font-semibold text-snow; }
+    .artigo ul { @apply list-disc space-y-2 pl-6 marker:text-accent; }
+    .artigo ol { @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent; }
+    .artigo li > ul, .artigo li > ol { @apply mt-2; }
+    .artigo ul:has(input[type="checkbox"]) { @apply list-none pl-1; }
+    .artigo input[type="checkbox"] { @apply mr-2 accent-[#F59E0B]; }
+    .artigo blockquote { @apply rounded-xl border border-line bg-panel px-6 py-5 text-snow/90; }
+    .artigo blockquote > * + * { @apply mt-3; }
+    .artigo :not(pre) > code { @apply rounded-md bg-raised px-1.5 py-0.5 font-mono text-[0.88em] text-accent; }
+    .artigo img { @apply mx-auto block h-auto max-w-full rounded-xl border border-line; }
+    .artigo figure { @apply my-10; }
+    .artigo figcaption { @apply mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-mist; }
+    .artigo hr { @apply my-14 border-line; }
+    .artigo .table-wrap { @apply overflow-x-auto rounded-xl border border-line; }
+    .artigo table { @apply w-full border-collapse text-left text-sm; }
+    .artigo th { @apply border-b border-line bg-panel px-4 py-3 font-semibold text-snow; }
+    .artigo td { @apply border-b border-line px-4 py-3 align-top; }
+    .artigo tr:last-child td { @apply border-b-0; }
+    .artigo .code-block { @apply my-8 overflow-hidden rounded-xl border border-line bg-[#1A1A1A]; }
+    .artigo .code-head { @apply flex items-center justify-between border-b border-line bg-panel px-4 py-2 font-mono text-xs text-mist; }
+    .artigo .code-copy { @apply inline-flex min-h-8 items-center gap-1.5 rounded-md px-2 font-sans font-semibold text-mist transition-colors hover:bg-raised hover:text-snow; }
+    .artigo pre { @apply m-0 overflow-x-auto p-5 font-mono text-[0.85rem] leading-7; }
+    .artigo code, .artigo pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  </style>
+  <style>
+    ::selection { background: #F59E0B; color: #161616; }
+    :focus-visible { outline: 2px solid #F59E0B; outline-offset: 3px; border-radius: 6px; }
+
+    /* Tema do realce de código (combina com a paleta do site) */
+    .hljs { color: #E5E5E5; background: transparent; }
+    .hljs-comment, .hljs-quote { color: #8C8C8C; font-style: italic; }
+    .hljs-keyword, .hljs-selector-tag, .hljs-operator { color: #F59E0B; }
+    .hljs-built_in, .hljs-type, .hljs-title.class_ { color: #FCD34D; }
+    .hljs-string, .hljs-regexp, .hljs-addition, .hljs-char.escape_ { color: #A7D7A0; }
+    .hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: #F9A8D4; }
+    .hljs-title, .hljs-title.function_, .hljs-section, .hljs-name { color: #93C5FD; }
+    .hljs-params, .hljs-variable, .hljs-attr, .hljs-property { color: #E5E5E5; }
+    .hljs-meta, .hljs-meta .hljs-keyword { color: #C4B5FD; }
+    .hljs-deletion { color: #FCA5A5; }
+    .hljs-emphasis { font-style: italic; } .hljs-strong { font-weight: 700; }
+  </style>
+</head>
+
+<body class="flex min-h-screen flex-col bg-ink font-sans text-mist antialiased">
+  <a href="#artigo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Pular para o artigo</a>
+
+  <header class="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
+    <nav class="mx-auto flex h-20 max-w-site items-center justify-between px-5 md:px-10" aria-label="Navegação principal">
+      <a href="index.html#inicio" aria-label="Arthur Carvalho, início" class="font-display text-3xl font-extrabold tracking-tighter text-snow">AC<span class="text-accent">.</span></a>
+
+      <div class="hidden items-center gap-8 md:flex">
+        <ul class="flex items-center gap-8 text-sm font-medium">
+          <li><a data-nav href="index.html#sobre" class="transition-colors hover:text-snow data-[active=true]:text-accent">Sobre</a></li>
+          <li><a data-nav href="index.html#skills" class="transition-colors hover:text-snow data-[active=true]:text-accent">Skills</a></li>
+          <li><a data-nav href="index.html#projetos" class="transition-colors hover:text-snow data-[active=true]:text-accent">Projetos</a></li>
+          <li><a data-nav href="index.html#blog" class="transition-colors hover:text-snow data-[active=true]:text-accent">Blog</a></li>
+          <li><a data-nav href="index.html#contato" class="transition-colors hover:text-snow data-[active=true]:text-accent">Contato</a></li>
+        </ul>
+        <div class="flex items-center gap-4 border-l border-line pl-5">
+          <div role="group" aria-label="Idioma" class="flex h-10 items-center rounded-lg border border-line p-1 text-xs font-semibold">
+            <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">EN</button>
+          </div>
+          <div class="flex items-center gap-1">
+          <a href="https://github.com/oarthurcarvalho" target="_blank" rel="noopener" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-lg text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+          <a href="https://www.linkedin.com/in/SEU-USUARIO" target="_blank" rel="noopener" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-lg text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 md:hidden">
+        <div role="group" aria-label="Idioma" class="flex h-11 items-center rounded-lg border border-line p-1 text-xs font-semibold">
+            <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR" title="Português" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">EN</button>
+          </div>
+      <button id="menu-btn" type="button" class="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-snow md:hidden" aria-controls="menu-mobile" aria-expanded="false" aria-label="Abrir menu">
+        <svg id="icon-open" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="icon-close" aria-hidden="true" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      </div>
+    </nav>
+
+    <div id="menu-mobile" class="hidden border-t border-line bg-ink md:hidden">
+      <ul class="mx-auto flex max-w-site flex-col px-5 py-3 text-base font-medium">
+        <li><a href="index.html#sobre" class="block py-3 text-snow">Sobre</a></li>
+        <li><a href="index.html#skills" class="block py-3 text-snow">Skills</a></li>
+        <li><a href="index.html#projetos" class="block py-3 text-snow">Projetos</a></li>
+        <li><a href="index.html#blog" class="block py-3 text-snow">Blog</a></li>
+        <li><a href="index.html#contato" class="block py-3 text-accent">Contato</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="artigo" class="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-10 md:pt-14">
+    <a href="index.html#projetos" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-mist transition-colors hover:text-accent">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Voltar aos projetos
+    </a>
+
+    <!-- Estado: carregando / erro -->
+    <div id="estado" class="mt-10 rounded-xl border border-line bg-panel p-6 text-sm" role="status" aria-live="polite">Carregando artigo…</div>
+
+    <article id="artigo-corpo" class="hidden">
+      <header class="mt-8">
+        <div id="meta" class="flex flex-wrap items-center gap-2 text-xs font-semibold"></div>
+        <h1 id="titulo" class="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-snow sm:text-4xl md:text-5xl"></h1>
+        <p id="resumo" class="mt-5 text-lg leading-relaxed md:text-xl"></p>
+        <ul id="stack" class="mt-6 flex flex-wrap gap-2 text-xs font-medium text-snow"></ul>
+        <div id="links" class="mt-8 flex flex-wrap gap-3"></div>
+      </header>
+
+      <figure id="capa" class="mt-10 hidden overflow-hidden rounded-xl border border-line">
+        <img src="" alt="" class="block aspect-[16/9] w-full object-cover">
+      </figure>
+
+      <div id="conteudo" class="artigo mt-12"></div>
+
+      <footer class="mt-16 flex flex-col items-start justify-between gap-4 rounded-xl border border-line bg-panel p-6 sm:flex-row sm:items-center">
+        <p class="font-display text-lg font-bold text-snow">Gostou do projeto?</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="index.html#projetos" class="inline-flex h-11 items-center rounded-lg border border-line px-5 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">Ver outros projetos</a>
+          <a href="index.html#contato" class="inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft">Fale comigo</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="border-t border-line bg-panel">
+    <div class="mx-auto flex max-w-site flex-col items-center gap-5 px-5 py-12 text-center text-sm">
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/oarthurcarvalho" target="_blank" rel="noopener" aria-label="GitHub" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+        <a href="https://www.linkedin.com/in/SEU-USUARIO" target="_blank" rel="noopener" aria-label="LinkedIn" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a data-email href="mailto:seu-email@exemplo.com" aria-label="E-mail" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      </div>
+      <p>Feito com HTML, Tailwind CSS e JavaScript por <span class="font-semibold text-snow">Arthur Carvalho</span></p>
+      <p>© 2026 Arthur Carvalho · Cientista de Dados</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================
+       Página de artigo: lê artigos/<slug>.md (artigo.html?p=<slug>)
+       Sintaxe extra de imagem:  ![Texto alternativo|60%](caminho.png "Legenda opcional")
+                                 ![Texto alternativo|480](caminho.png)   -> 480 px
+       Guia completo: artigo.html?p=modelo
+       ========================================================== */
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+    const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    /* ---------- idioma (PT | EN) ----------
+       Por enquanto só guarda a escolha e marca o botão ativo.
+       A tradução do conteúdo entra com o i18n do Django (/pt-br/ e /en/). */
+    function setLang(l) {
+      $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+      try { localStorage.setItem('idioma', l); } catch {}
+    }
+    $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    try { setLang(localStorage.getItem('idioma') || 'pt'); } catch { setLang('pt'); }
+
+    /* ---------- menu mobile ---------- */
+    const menuBtn = $('#menu-btn');
+    const menu = $('#menu-mobile');
+    function setMenu(open) {
+      menu.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      $('#icon-open').classList.toggle('hidden', open);
+      $('#icon-close').classList.toggle('hidden', !open);
+    }
+    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+    /* ---------- front matter (--- chave: valor ---) ---------- */
+    function parseFrontMatter(src) {
+      const m = src.replace(/^﻿/, '').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+      if (!m) return { meta: {}, body: src };
+      const meta = {};
+      m[1].split(/\r?\n/).forEach((line) => {
+        const i = line.indexOf(':');
+        if (i > 0) meta[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
+      });
+      return { meta, body: src.slice(m[0].length) };
+    }
+
+    /* ---------- renderização do Markdown ---------- */
+    const ICON_COPY = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+
+    marked.use({
+      gfm: true,
+      renderer: {
+        // Blocos de código com realce, rótulo da linguagem e botão de copiar
+        code({ text, lang }) {
+          const language = (lang || '').trim().split(/\s+/)[0].toLowerCase();
+          const known = language && hljs.getLanguage(language);
+          const html = known ? hljs.highlight(text, { language }).value : esc(text);
+          return `<div class="code-block">
+            <div class="code-head"><span>${esc(language || 'código')}</span>
+              <button type="button" data-copy class="code-copy">${ICON_COPY}<span>Copiar</span></button></div>
+            <pre><code class="hljs${known ? ' language-' + esc(language) : ''}">${html}</code></pre></div>`;
+        },
+        // Imagens com tamanho ("|60%" ou "|480") e legenda (título entre aspas)
+        image({ href, title, text }) {
+          let alt = text || '';
+          let width = '';
+          const m = alt.match(/^(.*?)\s*\|\s*(\d+(?:\.\d+)?)\s*(%|px)?\s*$/);
+          if (m) { alt = m[1]; width = m[2] + (m[3] || 'px'); }
+          const style = width ? ` style="width:${esc(width)}"` : '';
+          const img = `<img src="${esc(href)}" alt="${esc(alt)}" loading="lazy"${style}>`;
+          return title ? `<figure>${img}<figcaption>${esc(title)}</figcaption></figure>` : img;
+        },
+      },
+    });
+
+    const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+
+    function chip(text, cls) { return `<span class="rounded-full px-3 py-1 ${cls}">${esc(text)}</span>`; }
+    const extIcon = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+    const btn = (href, label, primary) =>
+      `<a href="${esc(href)}" target="_blank" rel="noopener" class="inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors ${primary ? 'bg-accent text-ink hover:bg-accent-soft' : 'border border-line text-snow hover:border-accent hover:text-accent'}">${esc(label)}${extIcon}</a>`;
+
+    function fail(html) {
+      const box = $('#estado');
+      box.classList.remove('hidden');
+      box.innerHTML = html;
+    }
+
+    async function carregar() {
+      const slug = (new URLSearchParams(location.search).get('p') || '').trim().toLowerCase();
+      if (!/^[a-z0-9-]+$/.test(slug)) {
+        return fail('<p class="font-semibold text-snow">Nenhum artigo informado.</p><p class="mt-2">Abra um artigo pelo botão “Ler artigo completo” de um projeto.</p>');
+      }
+      let md;
+      try {
+        const res = await fetch(`artigos/${slug}.md`, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(res.status);
+        md = await res.text();
+      } catch (err) {
+        const local = location.protocol === 'file:';
+        return fail(`<p class="font-semibold text-snow">Não consegui carregar <code class="font-mono text-accent">artigos/${esc(slug)}.md</code>.</p>` +
+          (local
+            ? '<p class="mt-2">O navegador bloqueia a leitura de arquivos quando a página é aberta direto do computador. Rode um servidor na pasta do site e abra pelo endereço local:</p><pre class="mt-3 overflow-x-auto rounded-lg bg-ink p-3 font-mono text-xs text-snow">python -m http.server 8000\n# depois: http://localhost:8000/artigo.html?p=' + esc(slug) + '</pre>'
+            : '<p class="mt-2">Confira se o arquivo existe na pasta <code class="font-mono text-accent">artigos/</code>.</p>'));
+      }
+
+      const { meta, body } = parseFrontMatter(md);
+      const titulo = meta.titulo || slug;
+      document.title = `${titulo} — Arthur Carvalho`;
+      if (meta.resumo) $('meta[name="description"]').setAttribute('content', meta.resumo);
+
+      const conteudo = $('#conteudo');
+      conteudo.innerHTML = marked.parse(body);
+
+      // títulos com âncora, tabelas com rolagem, links externos em nova aba
+      $$('h2, h3', conteudo).forEach((h) => { if (!h.id) h.id = slugify(h.textContent); });
+      $$('table', conteudo).forEach((t) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        t.replaceWith(wrap); wrap.appendChild(t);
+      });
+      $$('a[href^="http"]', conteudo).forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+
+      const palavras = body.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
+      const minutos = Math.max(1, Math.round(palavras / 200));
+
+      $('#titulo').textContent = titulo;
+      $('#resumo').textContent = meta.resumo || '';
+      $('#resumo').classList.toggle('hidden', !meta.resumo);
+      $('#meta').innerHTML =
+        (meta.categoria ? chip(meta.categoria, 'bg-accent/15 text-accent') : '') +
+        (meta.ano ? chip(meta.ano, 'bg-raised text-snow') : '') +
+        (meta.status ? chip(meta.status, 'bg-raised text-mist') : '') +
+        chip(`${minutos} min de leitura`, 'bg-raised text-mist');
+      $('#stack').innerHTML = (meta.stack || '').split(',').map((s) => s.trim()).filter(Boolean)
+        .map((s) => `<li class="rounded-full bg-raised px-3 py-1.5">${esc(s)}</li>`).join('');
+      $('#links').innerHTML = (meta.github ? btn(meta.github, 'Ver no GitHub', true) : '') + (meta.demo ? btn(meta.demo, 'Demo', false) : '');
+      if (meta.capa) {
+        const fig = $('#capa');
+        $('img', fig).src = meta.capa;
+        $('img', fig).alt = meta.capa_alt || '';
+        fig.classList.remove('hidden');
+      }
+
+      $('#estado').classList.add('hidden');
+      $('#artigo-corpo').classList.remove('hidden');
+      if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    }
+
+    /* ---------- botão copiar ---------- */
+    document.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-copy]');
+      if (!b) return;
+      const code = b.closest('.code-block').querySelector('code').innerText;
+      try { await navigator.clipboard.writeText(code); } catch { return; }
+      const label = $('span', b);
+      label.textContent = 'Copiado!';
+      setTimeout(() => (label.textContent = 'Copiar'), 1600);
+    });
+
+    carregar();
+  </script>
+</body>
+</html>

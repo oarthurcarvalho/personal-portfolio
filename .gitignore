@@ -1,0 +1,10 @@
+.venv/
+.env
+db.sqlite3
+media/
+build/
+bin/tailwindcss
+static/css/site.css
+__pycache__/
+*.pyc
+locale/**/*.mo

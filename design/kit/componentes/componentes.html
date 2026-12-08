@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit de design — Arthur Carvalho</title>
+  <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.18.0/devicon.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#161616', panel: '#1E1E1E', raised: '#262626', line: '#2E2E2E', snow: '#F5F5F5', mist: '#A3A3A3',
+            accent: { DEFAULT: '#F59E0B', soft: '#FBBF24' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          maxWidth: { site: '76rem' },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    /* Estilo do conteúdo do artigo (Markdown renderizado) */
+    .artigo { @apply text-base leading-8 text-mist md:text-[1.0625rem]; }
+    .artigo > * + * { @apply mt-6; }
+    .artigo h2 { @apply mt-16 scroll-mt-28 font-display text-2xl font-bold tracking-tight text-snow md:text-3xl; }
+    .artigo h3 { @apply mt-12 scroll-mt-28 font-display text-xl font-bold text-snow; }
+    .artigo h4 { @apply mt-10 font-display text-lg font-semibold text-snow; }
+    .artigo h2 + *, .artigo h3 + *, .artigo h4 + * { @apply mt-4; }
+    .artigo a { @apply text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent; }
+    .artigo strong { @apply font-semibold text-snow; }
+    .artigo ul { @apply list-disc space-y-2 pl-6 marker:text-accent; }
+    .artigo ol { @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent; }
+    .artigo li > ul, .artigo li > ol { @apply mt-2; }
+    .artigo ul:has(input[type="checkbox"]) { @apply list-none pl-1; }
+    .artigo input[type="checkbox"] { @apply mr-2 accent-[#F59E0B]; }
+    .artigo blockquote { @apply rounded-xl border border-line bg-panel px-6 py-5 text-snow/90; }
+    .artigo blockquote > * + * { @apply mt-3; }
+    .artigo :not(pre) > code { @apply rounded-md bg-raised px-1.5 py-0.5 font-mono text-[0.88em] text-accent; }
+    .artigo img { @apply mx-auto block h-auto max-w-full rounded-xl border border-line; }
+    .artigo figure { @apply my-10; }
+    .artigo figcaption { @apply mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-mist; }
+    .artigo hr { @apply my-14 border-line; }
+    .artigo .table-wrap { @apply overflow-x-auto rounded-xl border border-line; }
+    .artigo table { @apply w-full border-collapse text-left text-sm; }
+    .artigo th { @apply border-b border-line bg-panel px-4 py-3 font-semibold text-snow; }
+    .artigo td { @apply border-b border-line px-4 py-3 align-top; }
+    .artigo tr:last-child td { @apply border-b-0; }
+    .artigo .code-block { @apply my-8 overflow-hidden rounded-xl border border-line bg-[#1A1A1A]; }
+    .artigo .code-head { @apply flex items-center justify-between border-b border-line bg-panel px-4 py-2 font-mono text-xs text-mist; }
+    .artigo .code-copy { @apply inline-flex min-h-8 items-center gap-1.5 rounded-md px-2 font-sans font-semibold text-mist transition-colors hover:bg-raised hover:text-snow; }
+    .artigo pre { @apply m-0 overflow-x-auto p-5 font-mono text-[0.85rem] leading-7; }
+    .artigo code, .artigo pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+  </style>
+  <style>
+    ::selection { background: #F59E0B; color: #161616; }
+    :focus-visible { outline: 2px solid #F59E0B; outline-offset: 3px; border-radius: 6px; }
+/* Tema do realce de código (combina com a paleta do site) */
+.hljs { color: #E5E5E5; background: transparent; }
+.hljs-comment, .hljs-quote { color: #8C8C8C; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-operator { color: #F59E0B; }
+.hljs-built_in, .hljs-type, .hljs-title.class_ { color: #FCD34D; }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-char.escape_ { color: #A7D7A0; }
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: #F9A8D4; }
+.hljs-title, .hljs-title.function_, .hljs-section, .hljs-name { color: #93C5FD; }
+.hljs-params, .hljs-variable, .hljs-attr, .hljs-property { color: #E5E5E5; }
+.hljs-meta, .hljs-meta .hljs-keyword { color: #C4B5FD; }
+.hljs-deletion { color: #FCA5A5; }
+.hljs-emphasis { font-style: italic; } .hljs-strong { font-weight: 700; }
+
+  </style>
+</head>
+<body class="bg-ink font-sans text-mist antialiased">
+  <header class="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 max-w-site items-center gap-6 overflow-x-auto px-5 text-sm font-medium md:px-10" aria-label="Seções do kit">
+      <span class="shrink-0 font-display text-xl font-extrabold tracking-tighter text-snow">AC<span class="text-accent">.</span></span>
+      <a class="shrink-0 hover:text-snow" href="#s1">Cores</a>
+      <a class="shrink-0 hover:text-snow" href="#s2">Tipografia</a>
+      <a class="shrink-0 hover:text-snow" href="#s3">Botões</a>
+      <a class="shrink-0 hover:text-snow" href="#s4">Etiquetas</a>
+      <a class="shrink-0 hover:text-snow" href="#s5">Cards</a>
+      <a class="shrink-0 hover:text-snow" href="#s6">Formulário</a>
+      <a class="shrink-0 hover:text-snow" href="#s7">Artigo</a>
+      <a class="shrink-0 hover:text-snow" href="#s8">Ícones</a>
+      <a class="shrink-0 hover:text-snow" href="#s9">Listagens</a>
+    </nav>
+  </header>
+  <main class="mx-auto max-w-site px-5 pb-24 md:px-10">
+    <div class="py-16">
+      <p class="text-sm font-semibold uppercase tracking-[0.14em] text-accent">Kit de design</p>
+      <h1 class="mt-4 font-display text-4xl font-extrabold tracking-tight text-snow md:text-5xl">Portfólio Arthur Carvalho</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed">Os componentes do site com o HTML e as classes do Tailwind prontos para copiar nos templates do Django. As páginas completas estão em <code class="rounded-md bg-raised px-1.5 py-0.5 font-mono text-[0.88em] text-accent">prototipo/</code>.</p>
+    </div>
+
+  <section id="s1" class="scroll-mt-24 border-t border-line py-16">
+    <p class="text-sm font-semibold text-accent">01 <span class="text-mist">/ Cores</span></p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-snow">Cores</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed">Preto acinzentado neutro, sem tom azul, e o âmbar como única cor de destaque. Use o âmbar com moderação: botão principal, rótulos e estados ativos.</p>
+    <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+        <div class="h-24 border border-line" style="background:#161616"></div>
+        <div class="p-4"><p class="font-display font-bold text-snow">ink</p>
+          <p class="mt-1 font-mono text-xs text-snow">#161616</p>
+          <p class="mt-1 text-xs">fundo principal</p>
+          <p class="mt-2 font-mono text-[11px] text-mist">bg-ink · text-ink · border-ink</p></div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+        <div class="h-24 border border-line" style="background:#1E1E1E"></div>
+        <div class="p-4"><p class="font-display font-bold text-snow">panel</p>
+          <p class="mt-1 font-mono text-xs text-snow">#1E1E1E</p>
+          <p class="mt-1 text-xs">cards, campos, rodapé</p>
+          <p class="mt-2 font-mono text-[11px] text-mist">bg-panel · text-panel · border-panel</p></div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+        <div class="h-24" style="background:#262626"></div>
+        <div class="p-4"><p class="font-display font-bold text-snow">raised</p>
+          <p class="mt-1 font-mono text-xs text-snow">#262626</p>
+          <p class="mt-1 text-xs">tags, chips, foto, estado ativo</p>
+          <p class="mt-2 font-mono text-[11px] text-mist">bg-raised · text-raised · border-raised</p></div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+        <div class="h-24" style="background:#2E2E2E"></div>
+        <div class="p-4"><p class="font-display font-bold text-snow">line</p>
+          <p class="mt-1 font-mono text-xs text-snow">#2E2E2E</p>
+          <p class="mt-1 text-xs">bordas e divisórias</p>
+          <p class="mt-2 font-mono text-[11px] text-mist">bg-line · text-line · border-line</p></div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+        <div class="h-24" style="background:#F5F5F5"></div>
+        <div class="p-4"><p class="font-display font-bold text-snow">snow</p>
+          <p class="mt-1 font-mono text-xs text-snow">#F5F5F5</p>
+          <p class="mt-1 text-xs">títulos e texto de destaque</p>
+          <p class="mt-2 font-mono text-[11px] text-mist">bg-snow · text-snow · border-snow</p></div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+        <div class="h-24" style="background:#A3A3A3"></div>
+        <div class="p-4"><p class="font-display font-bold text-snow">mist</p>
+          <p class="mt-1 font-mono text-xs text-snow">#A3A3A3</p>
+          <p class="mt-1 text-xs">parágrafos e texto secundário</p>
+          <p class="mt-2 font-mono text-[11px] text-mist">bg-mist · text-mist · border-mist</p></div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+        <div class="h-24" style="background:#F59E0B"></div>
+        <div class="p-4"><p class="font-display font-bold text-snow">accent</p>
+          <p class="mt-1 font-mono text-xs text-snow">#F59E0B</p>
+          <p class="mt-1 text-xs">botão primário, destaques, links</p>
+          <p class="mt-2 font-mono text-[11px] text-mist">bg-accent · text-accent · border-accent</p></div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-line bg-panel">
+        <div class="h-24" style="background:#FBBF24"></div>
+        <div class="p-4"><p class="font-display font-bold text-snow">accent-soft</p>
+          <p class="mt-1 font-mono text-xs text-snow">#FBBF24</p>
+          <p class="mt-1 text-xs">hover do botão primário</p>
+          <p class="mt-2 font-mono text-[11px] text-mist">bg-accent-soft · text-accent-soft · border-accent-soft</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="s2" class="scroll-mt-24 border-t border-line py-16">
+    <p class="text-sm font-semibold text-accent">02 <span class="text-mist">/ Tipografia</span></p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-snow">Tipografia</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed">Plus Jakarta Sans nos títulos, Inter no texto e JetBrains Mono no código. Todas pelo Google Fonts.</p>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Hero · Plus Jakarta 800 · 60/36px</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-snow sm:text-5xl lg:text-[3.75rem]">Olá, eu sou Arthur e sou <span class="text-accent">Cientista de Dados</span></h1></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;h1 class=&quot;font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-snow sm:text-5xl lg:text-[3.75rem]&quot;&gt;Olá, eu sou Arthur e sou &lt;span class=&quot;text-accent&quot;&gt;Cientista de Dados&lt;/span&gt;&lt;/h1&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Título de seção · Plus Jakarta 700 · 36/30px</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">Projetos</h2></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;h2 class=&quot;font-display text-3xl font-bold tracking-tight text-snow md:text-4xl&quot;&gt;Projetos&lt;/h2&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Título de card · Plus Jakarta 700 · 20px</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><h3 class="font-display text-xl font-bold leading-snug text-snow">All Insurance — cross-sell de seguro auto</h3></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;h3 class=&quot;font-display text-xl font-bold leading-snug text-snow&quot;&gt;All Insurance — cross-sell de seguro auto&lt;/h3&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Texto · Inter 400 · 16px</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><p class="max-w-xl leading-relaxed text-mist">Projetos de ponta a ponta com dados abertos e código público.</p></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;p class=&quot;max-w-xl leading-relaxed text-mist&quot;&gt;Projetos de ponta a ponta com dados abertos e código público.&lt;/p&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Rótulo · Inter 600 · 12px, caixa alta</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Machine Learning</p></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-accent&quot;&gt;Machine Learning&lt;/p&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Código · JetBrains Mono · 14px</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><code class="rounded-md bg-raised px-1.5 py-0.5 font-mono text-[0.88em] text-accent">precision_at_k</code></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;code class=&quot;rounded-md bg-raised px-1.5 py-0.5 font-mono text-[0.88em] text-accent&quot;&gt;precision_at_k&lt;/code&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+  <section id="s3" class="scroll-mt-24 border-t border-line py-16">
+    <p class="text-sm font-semibold text-accent">03 <span class="text-mist">/ Botões</span></p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-snow">Botões</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed">Cantos de 8 px (rounded-lg). Altura de 48 px nos botões principais e 44 px nos compactos.</p>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Primário</h3><p class="mt-1 text-sm">Uma ação principal por área.</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><a href="#" class="inline-flex h-12 items-center gap-2 rounded-lg bg-accent px-7 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft">Fale comigo</a></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;a href=&quot;#&quot; class=&quot;inline-flex h-12 items-center gap-2 rounded-lg bg-accent px-7 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft&quot;&gt;Fale comigo&lt;/a&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Secundário</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><a href="#" class="inline-flex h-12 items-center rounded-lg border border-snow/30 px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">Projetos</a></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;a href=&quot;#&quot; class=&quot;inline-flex h-12 items-center rounded-lg border border-snow/30 px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent&quot;&gt;Projetos&lt;/a&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Neutro (sobre card)</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><a href="#" class="inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-panel px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">Ver mais no GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;a href=&quot;#&quot; class=&quot;inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-panel px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent&quot;&gt;Ver mais no GitHub &lt;svg aria-hidden=&quot;true&quot; width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Link com ícone</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><a href="#" class="inline-flex h-12 items-center gap-2 px-3 text-sm font-semibold text-mist transition-colors hover:text-accent"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Baixar currículo</a></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;a href=&quot;#&quot; class=&quot;inline-flex h-12 items-center gap-2 px-3 text-sm font-semibold text-mist transition-colors hover:text-accent&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3&quot;/&gt;&lt;/svg&gt; Baixar currículo&lt;/a&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Compacto (modal, artigo)</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><a href="#" class="inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft">Ver no GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+<a href="#" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-5 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">Ler artigo completo <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;a href=&quot;#&quot; class=&quot;inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft&quot;&gt;Ver no GitHub &lt;svg aria-hidden=&quot;true&quot; width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+&lt;a href=&quot;#&quot; class=&quot;inline-flex h-11 items-center gap-2 rounded-lg border border-line px-5 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent&quot;&gt;Ler artigo completo &lt;svg aria-hidden=&quot;true&quot; width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 12h14M12 5l7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Ícone</h3><p class="mt-1 text-sm">Sempre com aria-label.</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><a href="#" aria-label="GitHub" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+<button type="button" aria-label="Fechar" class="grid h-11 w-11 place-items-center rounded-full border border-line bg-ink/90 text-snow transition-colors hover:border-accent hover:text-accent"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;a href=&quot;#&quot; aria-label=&quot;GitHub&quot; class=&quot;grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4&quot;/&gt;&lt;path d=&quot;M9 18c-4.51 2-5-2-7-2&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+&lt;button type=&quot;button&quot; aria-label=&quot;Fechar&quot; class=&quot;grid h-11 w-11 place-items-center rounded-full border border-line bg-ink/90 text-snow transition-colors hover:border-accent hover:text-accent&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 6 6 18M6 6l12 12&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+  <section id="s4" class="scroll-mt-24 border-t border-line py-16">
+    <p class="text-sm font-semibold text-accent">04 <span class="text-mist">/ Etiquetas, filtros e idioma</span></p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-snow">Etiquetas, filtros e idioma</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed">Formato de pílula (rounded-full) só para etiquetas e filtros; botões de ação usam cantos de 8 px.</p>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Etiquetas do case</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><span class="rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">Machine Learning</span>
+<span class="rounded-full bg-raised px-3 py-1 text-xs font-semibold text-snow">2026</span>
+<span class="rounded-full bg-raised px-3 py-1 text-xs font-semibold text-mist">Concluído</span></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;span class=&quot;rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent&quot;&gt;Machine Learning&lt;/span&gt;
+&lt;span class=&quot;rounded-full bg-raised px-3 py-1 text-xs font-semibold text-snow&quot;&gt;2026&lt;/span&gt;
+&lt;span class=&quot;rounded-full bg-raised px-3 py-1 text-xs font-semibold text-mist&quot;&gt;Concluído&lt;/span&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Tags de stack</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><ul class="flex flex-wrap gap-2 text-xs font-medium text-snow">
+  <li class="rounded-full bg-raised px-3 py-1">Python</li>
+  <li class="rounded-full bg-raised px-3 py-1">Pandas</li>
+  <li class="rounded-full bg-raised px-3 py-1">Scikit-Learn</li>
+</ul></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;ul class=&quot;flex flex-wrap gap-2 text-xs font-medium text-snow&quot;&gt;
+  &lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;Python&lt;/li&gt;
+  &lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;Pandas&lt;/li&gt;
+  &lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;Scikit-Learn&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Filtro de projetos</h3><p class="mt-1 text-sm">O estado ativo vem de aria-selected.</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><div role="tablist" class="flex flex-wrap gap-2">
+  <button role="tab" aria-selected="true" class="h-10 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">Todos</button>
+  <button role="tab" aria-selected="false" class="h-10 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">Machine Learning</button>
+</div></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;div role=&quot;tablist&quot; class=&quot;flex flex-wrap gap-2&quot;&gt;
+  &lt;button role=&quot;tab&quot; aria-selected=&quot;true&quot; class=&quot;h-10 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink&quot;&gt;Todos&lt;/button&gt;
+  &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot; class=&quot;h-10 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink&quot;&gt;Machine Learning&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Seletor de idioma</h3><p class="mt-1 text-sm">No Django, cada botão vira um link para a mesma página no outro idioma.</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="flex flex-wrap items-center gap-4"><div role="group" aria-label="Idioma" class="flex h-10 items-center rounded-lg border border-line p-1 text-xs font-semibold">
+  <button type="button" aria-pressed="true" lang="pt-BR" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">PT</button>
+  <button type="button" aria-pressed="false" lang="en" class="h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow">EN</button>
+</div></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;div role=&quot;group&quot; aria-label=&quot;Idioma&quot; class=&quot;flex h-10 items-center rounded-lg border border-line p-1 text-xs font-semibold&quot;&gt;
+  &lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; lang=&quot;pt-BR&quot; class=&quot;h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow&quot;&gt;PT&lt;/button&gt;
+  &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; lang=&quot;en&quot; class=&quot;h-full rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-pressed:bg-raised aria-pressed:text-snow&quot;&gt;EN&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+  <section id="s5" class="scroll-mt-24 border-t border-line py-16">
+    <p class="text-sm font-semibold text-accent">05 <span class="text-mist">/ Cards</span></p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-snow">Cards</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed">Fundo panel, borda line e cantos de 16 px. No hover, a borda ganha um toque de âmbar.</p>
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Card de projeto</h3><p class="mt-1 text-sm">A capa usa proporção 16:10. O título é um botão que cobre o card inteiro e abre o modal.</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block max-w-sm"><article data-project-card="brawl" data-category="eng ml" data-date="2026-11-20" class="group relative flex flex-col">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line transition-colors group-hover:border-accent/60">
+              <svg aria-hidden="true" class="block h-full w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1C1C1C"/><rect x="28" y="44" width="72" height="52" rx="8" fill="#242424" stroke="#424242" stroke-width="1.5"/><rect x="40" y="56" width="44" height="5" rx="2.5" fill="#424242"/><rect x="40" y="68" width="36" height="5" rx="2.5" fill="#424242"/><rect x="40" y="80" width="28" height="5" rx="2.5" fill="#424242"/><rect x="124" y="44" width="72" height="52" rx="8" fill="#242424" stroke="#424242" stroke-width="1.5"/><rect x="136" y="56" width="44" height="5" rx="2.5" fill="#424242"/><rect x="136" y="68" width="36" height="5" rx="2.5" fill="#424242"/><rect x="136" y="80" width="28" height="5" rx="2.5" fill="#424242"/><rect x="220" y="44" width="72" height="52" rx="8" fill="#242424" stroke="#F59E0B" stroke-width="1.5"/><rect x="232" y="56" width="44" height="5" rx="2.5" fill="#F59E0B"/><rect x="232" y="68" width="36" height="5" rx="2.5" fill="#424242"/><rect x="232" y="80" width="28" height="5" rx="2.5" fill="#424242"/><line x1="102" y1="70" x2="120" y2="70" stroke="#A3A3A3" stroke-width="1.5"/><path d="M115 65 L121 70 L115 75" stroke="#A3A3A3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="70" x2="216" y2="70" stroke="#A3A3A3" stroke-width="1.5"/><path d="M211 65 L217 70 L211 75" stroke="#A3A3A3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="148" r="26" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="3 4"/><circle cx="50" cy="140" r="3.5" fill="#424242"/><circle cx="60" cy="150" r="3.5" fill="#424242"/><circle cx="72" cy="138" r="3.5" fill="#424242"/><circle cx="76" cy="152" r="3.5" fill="#424242"/><circle cx="54" cy="156" r="3.5" fill="#424242"/><circle cx="66" cy="144" r="3.5" fill="#424242"/><circle cx="160" cy="152" r="26" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="3 4"/><circle cx="148" cy="152" r="3.5" fill="#A3A3A3"/><circle cx="158" cy="142" r="3.5" fill="#A3A3A3"/><circle cx="170" cy="150" r="3.5" fill="#A3A3A3"/><circle cx="164" cy="160" r="3.5" fill="#A3A3A3"/><circle cx="152" cy="162" r="3.5" fill="#A3A3A3"/><circle cx="256" cy="146" r="26" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="3 4"/><circle cx="246" cy="140" r="3.5" fill="#F59E0B"/><circle cx="258" cy="150" r="3.5" fill="#F59E0B"/><circle cx="268" cy="138" r="3.5" fill="#F59E0B"/><circle cx="252" cy="156" r="3.5" fill="#F59E0B"/><circle cx="266" cy="154" r="3.5" fill="#F59E0B"/></svg>
+              <div class="absolute inset-0 grid place-items-center bg-ink/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true">
+                <span class="inline-flex items-center gap-2 rounded-full bg-snow px-4 py-2 text-xs font-semibold text-ink"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ver case</span>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-3 text-xs font-semibold">
+              <span class="text-accent">Engenharia de Dados</span>
+              <span>2026 · Em andamento</span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold leading-snug text-snow"><button type="button" data-open="brawl" class="text-left transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-accent">Brawl Stars — retenção de jogadores</button></h3>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow"><li class="rounded-full bg-raised px-3 py-1">Airflow</li><li class="rounded-full bg-raised px-3 py-1">PySpark</li><li class="rounded-full bg-raised px-3 py-1">Databricks</li><li class="rounded-full bg-raised px-3 py-1">MLflow</li></ul>
+            <p class="mt-3 text-sm leading-relaxed">Pipeline próprio com painel de ~15 mil jogadores e battlelogs diários para entender e prever o abandono do jogo.</p>
+          </article></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;article data-project-card=&quot;brawl&quot; data-category=&quot;eng ml&quot; data-date=&quot;2026-11-20&quot; class=&quot;group relative flex flex-col&quot;&gt;
+            &lt;div class=&quot;relative aspect-[16/10] overflow-hidden rounded-2xl border border-line transition-colors group-hover:border-accent/60&quot;&gt;
+              &lt;svg aria-hidden=&quot;true&quot; class=&quot;block h-full w-full&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 320 200&quot; fill=&quot;none&quot; preserveAspectRatio=&quot;xMidYMid slice&quot;&gt;&lt;rect width=&quot;320&quot; height=&quot;200&quot; fill=&quot;#1C1C1C&quot;/&gt;&lt;rect x=&quot;28&quot; y=&quot;44&quot; width=&quot;72&quot; height=&quot;52&quot; rx=&quot;8&quot; fill=&quot;#242424&quot; stroke=&quot;#424242&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;rect x=&quot;40&quot; y=&quot;56&quot; width=&quot;44&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;40&quot; y=&quot;68&quot; width=&quot;36&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;40&quot; y=&quot;80&quot; width=&quot;28&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;124&quot; y=&quot;44&quot; width=&quot;72&quot; height=&quot;52&quot; rx=&quot;8&quot; fill=&quot;#242424&quot; stroke=&quot;#424242&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;rect x=&quot;136&quot; y=&quot;56&quot; width=&quot;44&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;136&quot; y=&quot;68&quot; width=&quot;36&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;136&quot; y=&quot;80&quot; width=&quot;28&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;220&quot; y=&quot;44&quot; width=&quot;72&quot; height=&quot;52&quot; rx=&quot;8&quot; fill=&quot;#242424&quot; stroke=&quot;#F59E0B&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;rect x=&quot;232&quot; y=&quot;56&quot; width=&quot;44&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;rect x=&quot;232&quot; y=&quot;68&quot; width=&quot;36&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;232&quot; y=&quot;80&quot; width=&quot;28&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;line x1=&quot;102&quot; y1=&quot;70&quot; x2=&quot;120&quot; y2=&quot;70&quot; stroke=&quot;#A3A3A3&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;path d=&quot;M115 65 L121 70 L115 75&quot; stroke=&quot;#A3A3A3&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;line x1=&quot;198&quot; y1=&quot;70&quot; x2=&quot;216&quot; y2=&quot;70&quot; stroke=&quot;#A3A3A3&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;path d=&quot;M211 65 L217 70 L211 75&quot; stroke=&quot;#A3A3A3&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;circle cx=&quot;64&quot; cy=&quot;148&quot; r=&quot;26&quot; stroke=&quot;#2B2B2B&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;3 4&quot;/&gt;&lt;circle cx=&quot;50&quot; cy=&quot;140&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;60&quot; cy=&quot;150&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;72&quot; cy=&quot;138&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;76&quot; cy=&quot;152&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;54&quot; cy=&quot;156&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;66&quot; cy=&quot;144&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;160&quot; cy=&quot;152&quot; r=&quot;26&quot; stroke=&quot;#2B2B2B&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;3 4&quot;/&gt;&lt;circle cx=&quot;148&quot; cy=&quot;152&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;158&quot; cy=&quot;142&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;170&quot; cy=&quot;150&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;164&quot; cy=&quot;160&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;152&quot; cy=&quot;162&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;256&quot; cy=&quot;146&quot; r=&quot;26&quot; stroke=&quot;#2B2B2B&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;3 4&quot;/&gt;&lt;circle cx=&quot;246&quot; cy=&quot;140&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;circle cx=&quot;258&quot; cy=&quot;150&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;circle cx=&quot;268&quot; cy=&quot;138&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;circle cx=&quot;252&quot; cy=&quot;156&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;circle cx=&quot;266&quot; cy=&quot;154&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;/svg&gt;
+              &lt;div class=&quot;absolute inset-0 grid place-items-center bg-ink/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;span class=&quot;inline-flex items-center gap-2 rounded-full bg-snow px-4 py-2 text-xs font-semibold text-ink&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;/&gt;&lt;/svg&gt;Ver case&lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;mt-5 flex items-center justify-between gap-3 text-xs font-semibold&quot;&gt;
+              &lt;span class=&quot;text-accent&quot;&gt;Engenharia de Dados&lt;/span&gt;
+              &lt;span&gt;2026 · Em andamento&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;h3 class=&quot;mt-2 font-display text-xl font-bold leading-snug text-snow&quot;&gt;&lt;button type=&quot;button&quot; data-open=&quot;brawl&quot; class=&quot;text-left transition-colors after:absolute after:inset-0 after:content-[&#x27;&#x27;] group-hover:text-accent&quot;&gt;Brawl Stars — retenção de jogadores&lt;/button&gt;&lt;/h3&gt;
+            &lt;ul class=&quot;mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow&quot;&gt;&lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;Airflow&lt;/li&gt;&lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;PySpark&lt;/li&gt;&lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;Databricks&lt;/li&gt;&lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;MLflow&lt;/li&gt;&lt;/ul&gt;
+            &lt;p class=&quot;mt-3 text-sm leading-relaxed&quot;&gt;Pipeline próprio com painel de ~15 mil jogadores e battlelogs diários para entender e prever o abandono do jogo.&lt;/p&gt;
+          &lt;/article&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Skill</h3><p class="mt-1 text-sm">Logos pelo Devicon (CDN), sempre em branco.</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><ul class="grid w-full max-w-xs grid-cols-1"><li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2"><i class="devicon-python-plain shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i></span>Python</li></ul></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;ul class=&quot;grid w-full max-w-xs grid-cols-1&quot;&gt;&lt;li class=&quot;flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60&quot;&gt;&lt;span class=&quot;flex items-center gap-2&quot;&gt;&lt;i class=&quot;devicon-python-plain shrink-0 text-[26px] leading-none text-snow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/span&gt;Python&lt;/li&gt;&lt;/ul&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Card de texto (Sobre, Blog)</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block max-w-sm"><article class="flex flex-col rounded-2xl border border-line bg-panel p-7">
+  <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Engenharia de Dados</p>
+  <h3 class="mt-3 font-display text-lg font-bold leading-snug text-snow">Montando um painel de 15 mil jogadores com Airflow</h3>
+  <p class="mt-auto pt-6 text-sm">Em breve</p>
+</article></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;article class=&quot;flex flex-col rounded-2xl border border-line bg-panel p-7&quot;&gt;
+  &lt;p class=&quot;text-xs font-semibold uppercase tracking-[0.14em] text-accent&quot;&gt;Engenharia de Dados&lt;/p&gt;
+  &lt;h3 class=&quot;mt-3 font-display text-lg font-bold leading-snug text-snow&quot;&gt;Montando um painel de 15 mil jogadores com Airflow&lt;/h3&gt;
+  &lt;p class=&quot;mt-auto pt-6 text-sm&quot;&gt;Em breve&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+  <section id="s6" class="scroll-mt-24 border-t border-line py-16">
+    <p class="text-sm font-semibold text-accent">06 <span class="text-mist">/ Formulário</span></p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-snow">Formulário</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed">Campos de 48 px com cantos de 12 px. O rótulo fica oculto visualmente, mas continua lá para leitores de tela.</p>
+    <div class="mt-10 grid gap-6">
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Campos e envio</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><div class="w-full max-w-md space-y-4">
+  <div>
+    <label for="k-nome" class="sr-only">Nome</label>
+    <input id="k-nome" type="text" placeholder="Seu nome" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none">
+  </div>
+  <div>
+    <label for="k-msg" class="sr-only">Mensagem</label>
+    <textarea id="k-msg" rows="4" placeholder="Sua mensagem" class="w-full resize-y rounded-xl border border-line bg-panel px-4 py-3 text-snow placeholder:text-mist focus:border-accent focus:outline-none"></textarea>
+  </div>
+  <button type="submit" class="inline-flex h-12 items-center gap-2 rounded-lg bg-accent px-8 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft">Enviar mensagem</button>
+</div></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;div class=&quot;w-full max-w-md space-y-4&quot;&gt;
+  &lt;div&gt;
+    &lt;label for=&quot;k-nome&quot; class=&quot;sr-only&quot;&gt;Nome&lt;/label&gt;
+    &lt;input id=&quot;k-nome&quot; type=&quot;text&quot; placeholder=&quot;Seu nome&quot; class=&quot;h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none&quot;&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;label for=&quot;k-msg&quot; class=&quot;sr-only&quot;&gt;Mensagem&lt;/label&gt;
+    &lt;textarea id=&quot;k-msg&quot; rows=&quot;4&quot; placeholder=&quot;Sua mensagem&quot; class=&quot;w-full resize-y rounded-xl border border-line bg-panel px-4 py-3 text-snow placeholder:text-mist focus:border-accent focus:outline-none&quot;&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;submit&quot; class=&quot;inline-flex h-12 items-center gap-2 rounded-lg bg-accent px-8 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft&quot;&gt;Enviar mensagem&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+  <section id="s7" class="scroll-mt-24 border-t border-line py-16">
+    <p class="text-sm font-semibold text-accent">07 <span class="text-mist">/ Artigo</span></p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-snow">Artigo</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed">Tudo dentro de um container com a classe artigo (estilos em css/input.css). No Wagtail, cada um vira um bloco do StreamField.</p>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Bloco de código</h3><p class="mt-1 text-sm">Realce com highlight.js e o tema de css/highlight-theme.css.</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><div class="artigo w-full"><div class="code-block">
+  <div class="code-head"><span>python</span>
+    <button type="button" class="code-copy">Copiar</button></div>
+  <pre><code class="hljs language-python">def precision_at_k(y_true, y_score, k):
+    """Fração de interessados entre os k primeiros."""
+    ordem = np.argsort(y_score)[::-1][:k]
+    return np.asarray(y_true)[ordem].mean()</code></pre>
+</div></div></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;div class=&quot;artigo w-full&quot;&gt;&lt;div class=&quot;code-block&quot;&gt;
+  &lt;div class=&quot;code-head&quot;&gt;&lt;span&gt;python&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;code-copy&quot;&gt;Copiar&lt;/button&gt;&lt;/div&gt;
+  &lt;pre&gt;&lt;code class=&quot;hljs language-python&quot;&gt;def precision_at_k(y_true, y_score, k):
+    &quot;&quot;&quot;Fração de interessados entre os k primeiros.&quot;&quot;&quot;
+    ordem = np.argsort(y_score)[::-1][:k]
+    return np.asarray(y_true)[ordem].mean()&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;&lt;/div&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Imagem com legenda e largura</h3><p class="mt-1 text-sm">Largura livre: 50%, 70%, 480 px…</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><div class="artigo w-full"><figure>
+  <img src="../assets/capas/allinsurance.svg" alt="Capa do projeto" style="width:70%">
+  <figcaption>Legenda da imagem, centralizada abaixo.</figcaption>
+</figure></div></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;div class=&quot;artigo w-full&quot;&gt;&lt;figure&gt;
+  &lt;img src=&quot;../assets/capas/allinsurance.svg&quot; alt=&quot;Capa do projeto&quot; style=&quot;width:70%&quot;&gt;
+  &lt;figcaption&gt;Legenda da imagem, centralizada abaixo.&lt;/figcaption&gt;
+&lt;/figure&gt;&lt;/div&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Destaque</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><div class="artigo w-full"><blockquote>
+  <p><strong>Por que não usar acurácia?</strong> A maioria dos clientes não tem interesse.</p>
+</blockquote></div></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;div class=&quot;artigo w-full&quot;&gt;&lt;blockquote&gt;
+  &lt;p&gt;&lt;strong&gt;Por que não usar acurácia?&lt;/strong&gt; A maioria dos clientes não tem interesse.&lt;/p&gt;
+&lt;/blockquote&gt;&lt;/div&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+  <section id="s8" class="scroll-mt-24 border-t border-line py-16">
+    <p class="text-sm font-semibold text-accent">08 <span class="text-mist">/ Ícones</span></p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-snow">Ícones</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed">Traço de 2 px e cantos arredondados, no estilo Lucide. Os arquivos estão em assets/icones/ e herdam a cor do texto (currentColor).</p>
+    <div class="mt-10 grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-8"><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="font-mono text-[11px] text-mist">github.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span class="font-mono text-[11px] text-mist">linkedin.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="font-mono text-[11px] text-mist">email.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span class="font-mono text-[11px] text-mist">seta-direita.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="font-mono text-[11px] text-mist">seta-esquerda.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="font-mono text-[11px] text-mist">link-externo.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span class="font-mono text-[11px] text-mist">download.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="font-mono text-[11px] text-mist">ver.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="font-mono text-[11px] text-mist">menu.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="font-mono text-[11px] text-mist">fechar.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="font-mono text-[11px] text-mist">copiar.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span class="font-mono text-[11px] text-mist">skill-code.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17V9"/><path d="M13 17V5"/><path d="M18 17v-3"/></svg><span class="font-mono text-[11px] text-mist">skill-bars.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg><span class="font-mono text-[11px] text-mist">skill-db.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg><span class="font-mono text-[11px] text-mist">skill-term.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span class="font-mono text-[11px] text-mist">skill-table.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg><span class="font-mono text-[11px] text-mist">skill-cpu.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span class="font-mono text-[11px] text-mist">skill-grid.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span class="font-mono text-[11px] text-mist">skill-line.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span class="font-mono text-[11px] text-mist">skill-cloud.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg><span class="font-mono text-[11px] text-mist">skill-wind.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span class="font-mono text-[11px] text-mist">skill-branch.svg</span></div><div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-panel p-4 text-snow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span class="font-mono text-[11px] text-mist">skill-box.svg</span></div>
+    </div>
+  </section>
+  <section id="s9" class="scroll-mt-24 border-t border-line py-16">
+    <p class="text-sm font-semibold text-accent">09 <span class="text-mist">/ Listagens</span></p>
+    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-snow">Listagens</h2>
+    <p class="mt-3 max-w-2xl leading-relaxed">Páginas Todos os projetos e Todos os posts: do mais recente para o mais antigo, 5 por página.</p>
+    <div class="mt-10 grid gap-6">
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Linha de projeto (Todos os projetos)</h3><p class="mt-1 text-sm">Capa de 300 px à esquerda no desktop; no celular a capa vai para cima.</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><article class="grid gap-5 rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-accent/60 sm:grid-cols-[300px_minmax(0,1fr)] sm:gap-7 sm:p-5">
+        <div class="aspect-[16/10] overflow-hidden rounded-xl border border-line"><svg aria-hidden="true" class="block h-full w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1C1C1C"/><rect x="28" y="44" width="72" height="52" rx="8" fill="#242424" stroke="#424242" stroke-width="1.5"/><rect x="40" y="56" width="44" height="5" rx="2.5" fill="#424242"/><rect x="40" y="68" width="36" height="5" rx="2.5" fill="#424242"/><rect x="40" y="80" width="28" height="5" rx="2.5" fill="#424242"/><rect x="124" y="44" width="72" height="52" rx="8" fill="#242424" stroke="#424242" stroke-width="1.5"/><rect x="136" y="56" width="44" height="5" rx="2.5" fill="#424242"/><rect x="136" y="68" width="36" height="5" rx="2.5" fill="#424242"/><rect x="136" y="80" width="28" height="5" rx="2.5" fill="#424242"/><rect x="220" y="44" width="72" height="52" rx="8" fill="#242424" stroke="#F59E0B" stroke-width="1.5"/><rect x="232" y="56" width="44" height="5" rx="2.5" fill="#F59E0B"/><rect x="232" y="68" width="36" height="5" rx="2.5" fill="#424242"/><rect x="232" y="80" width="28" height="5" rx="2.5" fill="#424242"/><line x1="102" y1="70" x2="120" y2="70" stroke="#A3A3A3" stroke-width="1.5"/><path d="M115 65 L121 70 L115 75" stroke="#A3A3A3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="198" y1="70" x2="216" y2="70" stroke="#A3A3A3" stroke-width="1.5"/><path d="M211 65 L217 70 L211 75" stroke="#A3A3A3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="148" r="26" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="3 4"/><circle cx="50" cy="140" r="3.5" fill="#424242"/><circle cx="60" cy="150" r="3.5" fill="#424242"/><circle cx="72" cy="138" r="3.5" fill="#424242"/><circle cx="76" cy="152" r="3.5" fill="#424242"/><circle cx="54" cy="156" r="3.5" fill="#424242"/><circle cx="66" cy="144" r="3.5" fill="#424242"/><circle cx="160" cy="152" r="26" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="3 4"/><circle cx="148" cy="152" r="3.5" fill="#A3A3A3"/><circle cx="158" cy="142" r="3.5" fill="#A3A3A3"/><circle cx="170" cy="150" r="3.5" fill="#A3A3A3"/><circle cx="164" cy="160" r="3.5" fill="#A3A3A3"/><circle cx="152" cy="162" r="3.5" fill="#A3A3A3"/><circle cx="256" cy="146" r="26" stroke="#2B2B2B" stroke-width="1" stroke-dasharray="3 4"/><circle cx="246" cy="140" r="3.5" fill="#F59E0B"/><circle cx="258" cy="150" r="3.5" fill="#F59E0B"/><circle cx="268" cy="138" r="3.5" fill="#F59E0B"/><circle cx="252" cy="156" r="3.5" fill="#F59E0B"/><circle cx="266" cy="154" r="3.5" fill="#F59E0B"/></svg></div>
+        <div class="flex min-w-0 flex-col py-1">
+          <div class="flex items-center justify-between gap-3 text-xs font-semibold"><span class="text-accent">Engenharia de Dados</span><span>2026 · Em andamento</span></div>
+          <h2 class="mt-2 font-display text-xl font-bold leading-snug text-snow">Brawl Stars — retenção de jogadores</h2>
+          <p class="mt-2 text-sm leading-relaxed">Pipeline próprio com painel de ~15 mil jogadores e battlelogs diários para entender e prever o abandono do jogo.</p>
+          <ul class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-snow"><li class="rounded-full bg-raised px-3 py-1">Airflow</li><li class="rounded-full bg-raised px-3 py-1">PySpark</li><li class="rounded-full bg-raised px-3 py-1">Databricks</li><li class="rounded-full bg-raised px-3 py-1">MLflow</li></ul>
+          <div class="mt-auto flex flex-wrap items-center gap-3 pt-5"><span class="inline-flex h-11 items-center rounded-lg border border-dashed border-line px-5 text-sm font-medium">Artigo em breve</span><a href="https://github.com/oarthurcarvalho/brawl-stars" target="_blank" rel="noopener" class="inline-flex h-11 items-center gap-2 px-2 text-sm font-semibold text-mist transition-colors hover:text-accent">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+        </div>
+      </article></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;article class=&quot;grid gap-5 rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-accent/60 sm:grid-cols-[300px_minmax(0,1fr)] sm:gap-7 sm:p-5&quot;&gt;
+        &lt;div class=&quot;aspect-[16/10] overflow-hidden rounded-xl border border-line&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; class=&quot;block h-full w-full&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 320 200&quot; fill=&quot;none&quot; preserveAspectRatio=&quot;xMidYMid slice&quot;&gt;&lt;rect width=&quot;320&quot; height=&quot;200&quot; fill=&quot;#1C1C1C&quot;/&gt;&lt;rect x=&quot;28&quot; y=&quot;44&quot; width=&quot;72&quot; height=&quot;52&quot; rx=&quot;8&quot; fill=&quot;#242424&quot; stroke=&quot;#424242&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;rect x=&quot;40&quot; y=&quot;56&quot; width=&quot;44&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;40&quot; y=&quot;68&quot; width=&quot;36&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;40&quot; y=&quot;80&quot; width=&quot;28&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;124&quot; y=&quot;44&quot; width=&quot;72&quot; height=&quot;52&quot; rx=&quot;8&quot; fill=&quot;#242424&quot; stroke=&quot;#424242&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;rect x=&quot;136&quot; y=&quot;56&quot; width=&quot;44&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;136&quot; y=&quot;68&quot; width=&quot;36&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;136&quot; y=&quot;80&quot; width=&quot;28&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;220&quot; y=&quot;44&quot; width=&quot;72&quot; height=&quot;52&quot; rx=&quot;8&quot; fill=&quot;#242424&quot; stroke=&quot;#F59E0B&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;rect x=&quot;232&quot; y=&quot;56&quot; width=&quot;44&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;rect x=&quot;232&quot; y=&quot;68&quot; width=&quot;36&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;rect x=&quot;232&quot; y=&quot;80&quot; width=&quot;28&quot; height=&quot;5&quot; rx=&quot;2.5&quot; fill=&quot;#424242&quot;/&gt;&lt;line x1=&quot;102&quot; y1=&quot;70&quot; x2=&quot;120&quot; y2=&quot;70&quot; stroke=&quot;#A3A3A3&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;path d=&quot;M115 65 L121 70 L115 75&quot; stroke=&quot;#A3A3A3&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;line x1=&quot;198&quot; y1=&quot;70&quot; x2=&quot;216&quot; y2=&quot;70&quot; stroke=&quot;#A3A3A3&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;path d=&quot;M211 65 L217 70 L211 75&quot; stroke=&quot;#A3A3A3&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;circle cx=&quot;64&quot; cy=&quot;148&quot; r=&quot;26&quot; stroke=&quot;#2B2B2B&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;3 4&quot;/&gt;&lt;circle cx=&quot;50&quot; cy=&quot;140&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;60&quot; cy=&quot;150&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;72&quot; cy=&quot;138&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;76&quot; cy=&quot;152&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;54&quot; cy=&quot;156&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;66&quot; cy=&quot;144&quot; r=&quot;3.5&quot; fill=&quot;#424242&quot;/&gt;&lt;circle cx=&quot;160&quot; cy=&quot;152&quot; r=&quot;26&quot; stroke=&quot;#2B2B2B&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;3 4&quot;/&gt;&lt;circle cx=&quot;148&quot; cy=&quot;152&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;158&quot; cy=&quot;142&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;170&quot; cy=&quot;150&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;164&quot; cy=&quot;160&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;152&quot; cy=&quot;162&quot; r=&quot;3.5&quot; fill=&quot;#A3A3A3&quot;/&gt;&lt;circle cx=&quot;256&quot; cy=&quot;146&quot; r=&quot;26&quot; stroke=&quot;#2B2B2B&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;3 4&quot;/&gt;&lt;circle cx=&quot;246&quot; cy=&quot;140&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;circle cx=&quot;258&quot; cy=&quot;150&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;circle cx=&quot;268&quot; cy=&quot;138&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;circle cx=&quot;252&quot; cy=&quot;156&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;circle cx=&quot;266&quot; cy=&quot;154&quot; r=&quot;3.5&quot; fill=&quot;#F59E0B&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+        &lt;div class=&quot;flex min-w-0 flex-col py-1&quot;&gt;
+          &lt;div class=&quot;flex items-center justify-between gap-3 text-xs font-semibold&quot;&gt;&lt;span class=&quot;text-accent&quot;&gt;Engenharia de Dados&lt;/span&gt;&lt;span&gt;2026 · Em andamento&lt;/span&gt;&lt;/div&gt;
+          &lt;h2 class=&quot;mt-2 font-display text-xl font-bold leading-snug text-snow&quot;&gt;Brawl Stars — retenção de jogadores&lt;/h2&gt;
+          &lt;p class=&quot;mt-2 text-sm leading-relaxed&quot;&gt;Pipeline próprio com painel de ~15 mil jogadores e battlelogs diários para entender e prever o abandono do jogo.&lt;/p&gt;
+          &lt;ul class=&quot;mt-4 flex flex-wrap gap-2 text-xs font-medium text-snow&quot;&gt;&lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;Airflow&lt;/li&gt;&lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;PySpark&lt;/li&gt;&lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;Databricks&lt;/li&gt;&lt;li class=&quot;rounded-full bg-raised px-3 py-1&quot;&gt;MLflow&lt;/li&gt;&lt;/ul&gt;
+          &lt;div class=&quot;mt-auto flex flex-wrap items-center gap-3 pt-5&quot;&gt;&lt;span class=&quot;inline-flex h-11 items-center rounded-lg border border-dashed border-line px-5 text-sm font-medium&quot;&gt;Artigo em breve&lt;/span&gt;&lt;a href=&quot;https://github.com/oarthurcarvalho/brawl-stars&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;inline-flex h-11 items-center gap-2 px-2 text-sm font-semibold text-mist transition-colors hover:text-accent&quot;&gt;GitHub &lt;svg aria-hidden=&quot;true&quot; width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Linha de post (Todos os posts)</h3>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><article class="relative rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent/60 md:p-7">
+        <div class="flex items-center justify-between gap-3 text-xs font-semibold"><span class="uppercase tracking-[0.14em] text-accent">Machine Learning</span><span>Em breve</span></div>
+        <h2 class="mt-3 font-display text-xl font-bold leading-snug text-snow">Vazamento de dados em artigos de previsão: revisitando o estudo de Seul com a Bay Wheels</h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed">Como variáveis que carregam informação do alvo inflam os resultados de um artigo, e o que muda ao refazer a análise com dados da Bay Wheels.</p>
+      </article></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;article class=&quot;relative rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent/60 md:p-7&quot;&gt;
+        &lt;div class=&quot;flex items-center justify-between gap-3 text-xs font-semibold&quot;&gt;&lt;span class=&quot;uppercase tracking-[0.14em] text-accent&quot;&gt;Machine Learning&lt;/span&gt;&lt;span&gt;Em breve&lt;/span&gt;&lt;/div&gt;
+        &lt;h2 class=&quot;mt-3 font-display text-xl font-bold leading-snug text-snow&quot;&gt;Vazamento de dados em artigos de previsão: revisitando o estudo de Seul com a Bay Wheels&lt;/h2&gt;
+        &lt;p class=&quot;mt-2 max-w-3xl text-sm leading-relaxed&quot;&gt;Como variáveis que carregam informação do alvo inflam os resultados de um artigo, e o que muda ao refazer a análise com dados da Bay Wheels.&lt;/p&gt;
+      &lt;/article&gt;</code></pre>
+      </div>
+      <div class="min-w-0 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-display text-base font-bold text-snow">Paginação</h3><p class="mt-1 text-sm">5 itens por página. A página atual leva aria-current="page". No Django, use o Paginator.</p>
+        <div class="mt-5 rounded-xl bg-ink p-6"><div class="block"><nav aria-label="Paginação" class="flex flex-wrap items-center justify-center gap-2">
+      <a href="?pagina=1" rel="prev" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="hidden sm:inline">Anterior</span></a>
+      <a href="?pagina=1" class="grid h-11 w-11 place-items-center rounded-lg text-sm font-semibold border border-line text-snow transition-colors hover:border-accent hover:text-accent">1</a>
+      <a href="?pagina=2" aria-current="page" class="grid h-11 w-11 place-items-center rounded-lg text-sm font-semibold bg-accent text-ink">2</a>
+      <a href="?pagina=3" class="grid h-11 w-11 place-items-center rounded-lg text-sm font-semibold border border-line text-snow transition-colors hover:border-accent hover:text-accent">3</a>
+      <a href="?pagina=3" rel="next" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent"><span class="hidden sm:inline">Próxima</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</nav></div></div>
+        <pre class="mt-4 max-h-80 overflow-auto rounded-xl border border-line bg-[#1A1A1A] p-4 font-mono text-xs leading-6 text-mist"><code>&lt;nav aria-label=&quot;Paginação&quot; class=&quot;flex flex-wrap items-center justify-center gap-2&quot;&gt;
+      &lt;a href=&quot;?pagina=1&quot; rel=&quot;prev&quot; class=&quot;inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M19 12H5M12 19l-7-7 7-7&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;hidden sm:inline&quot;&gt;Anterior&lt;/span&gt;&lt;/a&gt;
+      &lt;a href=&quot;?pagina=1&quot; class=&quot;grid h-11 w-11 place-items-center rounded-lg text-sm font-semibold border border-line text-snow transition-colors hover:border-accent hover:text-accent&quot;&gt;1&lt;/a&gt;
+      &lt;a href=&quot;?pagina=2&quot; aria-current=&quot;page&quot; class=&quot;grid h-11 w-11 place-items-center rounded-lg text-sm font-semibold bg-accent text-ink&quot;&gt;2&lt;/a&gt;
+      &lt;a href=&quot;?pagina=3&quot; class=&quot;grid h-11 w-11 place-items-center rounded-lg text-sm font-semibold border border-line text-snow transition-colors hover:border-accent hover:text-accent&quot;&gt;3&lt;/a&gt;
+      &lt;a href=&quot;?pagina=3&quot; rel=&quot;next&quot; class=&quot;inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent&quot;&gt;&lt;span class=&quot;hidden sm:inline&quot;&gt;Próxima&lt;/span&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 12h14M12 5l7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

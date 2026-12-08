@@ -1,0 +1,8 @@
+django>=5.2,<5.3
+wagtail>=8.1,<8.2
+wagtail-localize>=1.15,<1.16
+markdown-it-py>=4,<5
+mdit-py-plugins
+python-frontmatter
+python-dotenv
+ghp-import
