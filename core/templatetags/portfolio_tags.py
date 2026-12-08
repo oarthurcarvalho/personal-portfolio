@@ -35,13 +35,14 @@ def markdown_table(value):
 
 
 @register.simple_tag
-def icon(name, size=24, **attrs):
+def icon(name, size=24, stroke_width=None, **attrs):
     """Ícone SVG do kit, inline, com tamanho e atributos extras.
 
     Os SVGs de templates/icons/ usam currentColor e por isso precisam entrar
-    inline (em <img>, a cor do texto não chega). Exemplo:
+    inline (em <img>, a cor do texto não chega). Exemplos:
         {% icon "github" size=20 %}
         {% icon "fechar" size=22 id="icon-close" class="hidden" %}
+        {% icon "seta-direita" size=16 stroke_width="2.2" %}
     """
     svg = render_to_string(f"icons/{name}.svg").strip()
     extra = format_html_join("", ' {}="{}"', attrs.items())
@@ -49,4 +50,6 @@ def icon(name, size=24, **attrs):
     svg, n = _SVG_SIZE.subn(head, svg, count=1)
     if n != 1:
         raise template.TemplateSyntaxError(f"icons/{name}.svg sem width/height")
+    if stroke_width is not None:
+        svg = svg.replace('stroke-width="2"', f'stroke-width="{stroke_width}"', 1)
     return mark_safe(svg)

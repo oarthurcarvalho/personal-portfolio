@@ -1,11 +1,13 @@
-{% extends "base.html" %}
-{% load wagtailcore_tags %}
-{% comment %}PROVISÓRIO (Fase 3): só para a prévia do admin. A Fase 4 troca pelo artigo do protótipo.{% endcomment %}
-{% block content %}
-<main id="conteudo" class="mx-auto w-full max-w-3xl px-5 pb-24 pt-10">
-  <p class="text-xs font-semibold text-accent">{{ page.category }} · {{ page.date }} · {{ page.reading_time }} min</p>
-  <h1 class="mt-4 font-display text-4xl font-extrabold text-snow">{{ page.title }}</h1>
-  <p class="mt-4">{{ page.summary }}</p>
-  <div class="artigo mt-12">{% for block in page.body %}{% include_block block %}{% empty %}<p>Artigo em breve</p>{% endfor %}</div>
-</main>
+{% extends "includes/article_base.html" %}
+{% load i18n %}
+{% block back_anchor %}blog{% endblock %}
+{% block back_label %}{% trans "Voltar aos posts" %}{% endblock %}
+
+{% block chips %}
+          <span class="rounded-full px-3 py-1 bg-accent/15 text-accent">{{ page.category }}</span>
+          <span class="rounded-full px-3 py-1 bg-raised text-snow">{{ page.year }}</span>
 {% endblock %}
+
+{% block footer_question %}{% trans "Gostou do post?" %}{% endblock %}
+{% block footer_anchor %}blog{% endblock %}
+{% block footer_more %}{% trans "Ver outros posts" %}{% endblock %}

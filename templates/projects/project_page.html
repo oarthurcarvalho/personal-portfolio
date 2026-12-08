@@ -1,11 +1,24 @@
-{% extends "base.html" %}
-{% load wagtailcore_tags %}
-{% comment %}PROVISÓRIO (Fase 3): só para a prévia do admin. A Fase 4 troca pelo artigo do protótipo.{% endcomment %}
-{% block content %}
-<main id="conteudo" class="mx-auto w-full max-w-3xl px-5 pb-24 pt-10">
-  <p class="text-xs font-semibold text-accent">{{ page.primary_category_label }} · {{ page.year }} · {{ page.get_status_display }} · {{ page.reading_time }} min</p>
-  <h1 class="mt-4 font-display text-4xl font-extrabold text-snow">{{ page.title }}</h1>
-  <p class="mt-4">{{ page.summary }}</p>
-  <div class="artigo mt-12">{% for block in page.body %}{% include_block block %}{% empty %}<p>Artigo em breve</p>{% endfor %}</div>
-</main>
+{% extends "includes/article_base.html" %}
+{% load i18n portfolio_tags %}
+{% block back_anchor %}projetos{% endblock %}
+{% block back_label %}{% trans "Voltar aos projetos" %}{% endblock %}
+
+{% block chips %}
+          <span class="rounded-full px-3 py-1 bg-accent/15 text-accent">{{ page.primary_category_label }}</span>
+          <span class="rounded-full px-3 py-1 bg-raised text-snow">{{ page.year }}</span>
+          <span class="rounded-full px-3 py-1 bg-raised text-mist">{{ page.get_status_display }}</span>
 {% endblock %}
+
+{% block header_extra %}
+        <ul class="mt-6 flex flex-wrap gap-2 text-xs font-medium text-snow">{% for s in page.stack_list %}<li class="rounded-full bg-raised px-3 py-1.5">{{ s }}</li>{% endfor %}</ul>
+        {% if page.github_url or page.demo_url %}
+        <div class="mt-8 flex flex-wrap gap-3">
+          {% if page.github_url %}<a href="{{ page.github_url }}" target="_blank" rel="noopener" class="inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors bg-accent text-ink hover:bg-accent-soft">{% trans "Ver no GitHub" %}{% icon "link-externo" size=15 %}</a>{% endif %}
+          {% if page.demo_url %}<a href="{{ page.demo_url }}" target="_blank" rel="noopener" class="inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors border border-line text-snow hover:border-accent hover:text-accent">{% trans "Demo" %}{% icon "link-externo" size=15 %}</a>{% endif %}
+        </div>
+        {% endif %}
+{% endblock %}
+
+{% block footer_question %}{% trans "Gostou do projeto?" %}{% endblock %}
+{% block footer_anchor %}projetos{% endblock %}
+{% block footer_more %}{% trans "Ver outros projetos" %}{% endblock %}

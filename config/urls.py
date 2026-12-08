@@ -15,13 +15,6 @@ urlpatterns = [
 ]
 
 if settings.DEBUG:
-    from django.views.generic import TemplateView
-
-    # Página de teste do base.html (Fase 2). Remover na Fase 4.
-    urlpatterns.append(path("_base/", TemplateView.as_view(
-        template_name="dev/base_preview.html",
-        extra_context={"secoes": ["sobre", "skills", "projetos", "blog", "contato"]},
-    )))
     urlpatterns += staticfiles_urlpatterns()
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

@@ -1,0 +1,10 @@
+{% load i18n portfolio_tags %}{% comment %}
+  Paginação no servidor, com o mesmo HTML que o JS do protótipo gerava.
+  Usa pages, prev_url e next_url do PaginatedIndexMixin. Com uma página só, não aparece.
+{% endcomment %}{% if pages|length > 1 %}
+    <nav aria-label="{% trans 'Paginação' %}" class="mt-12 flex flex-wrap items-center justify-center gap-2">
+      {% if prev_url %}<a href="{{ prev_url }}" rel="prev" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">{% icon "seta-esquerda" size=16 stroke_width="2.2" %}<span class="hidden sm:inline">{% trans "Anterior" %}</span></a>{% else %}<span aria-disabled="true" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-mist/40">{% icon "seta-esquerda" size=16 stroke_width="2.2" %}<span class="hidden sm:inline">{% trans "Anterior" %}</span></span>{% endif %}
+      {% for n, url in pages %}{% if n == pagina.number %}<a href="{{ url }}" aria-current="page" class="grid h-11 w-11 place-items-center rounded-lg text-sm font-semibold bg-accent text-ink">{{ n }}</a>{% else %}<a href="{{ url }}" class="grid h-11 w-11 place-items-center rounded-lg text-sm font-semibold border border-line text-snow transition-colors hover:border-accent hover:text-accent">{{ n }}</a>{% endif %}
+      {% endfor %}{% if next_url %}<a href="{{ next_url }}" rel="next" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent"><span class="hidden sm:inline">{% trans "Próxima" %}</span>{% icon "seta-direita" size=16 stroke_width="2.2" %}</a>{% else %}<span aria-disabled="true" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-mist/40"><span class="hidden sm:inline">{% trans "Próxima" %}</span>{% icon "seta-direita" size=16 stroke_width="2.2" %}</span>{% endif %}
+    </nav>
+{% endif %}

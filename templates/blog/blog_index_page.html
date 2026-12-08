@@ -1,2 +1,7 @@
 {% extends "projects/project_index_page.html" %}
-{% comment %}PROVISÓRIO (Fase 3): igual à lista de projetos. A Fase 4 troca por blog.html do protótipo.{% endcomment %}
+{% load i18n %}
+{% comment %}Igual à lista de projetos (blog.html do protótipo), com linhas de post.{% endcomment %}
+{% block back_anchor %}blog{% endblock %}
+{% block rows %}{% for p in pagina.object_list %}{% include "includes/post_row.html" %}
+      {% endfor %}{% endblock %}
+{% block showing %}{% blocktrans with start=pagina.start_index end=pagina.end_index total=pagina.paginator.count %}Mostrando {{ start }}–{{ end }} de {{ total }} posts{% endblocktrans %}{% endblock %}

@@ -1,10 +1,27 @@
 {% extends "base.html" %}
-{% comment %}PROVISÓRIO (Fase 3): só para a prévia do admin. A Fase 4 troca por projetos.html do protótipo.{% endcomment %}
+{% load i18n portfolio_tags %}
+{% block title %}{{ page.title }}{% if pagina.number > 1 %} ({% blocktrans with n=pagina.number %}página {{ n }}{% endblocktrans %}){% endif %} — Arthur Carvalho{% endblock %}
+{% block body_class %}flex min-h-screen flex-col{% endblock %}
+{% block skip_target %}lista{% endblock %}
+{% block skip_label %}{% trans "Pular para a lista" %}{% endblock %}
+
 {% block content %}
-<main id="conteudo" class="mx-auto w-full max-w-5xl px-5 pb-24 pt-10">
-  <h1 class="font-display text-4xl font-extrabold text-snow">{{ page.title }}</h1>
-  <p class="mt-4">{{ page.intro }}</p>
-  <ul class="mt-8 space-y-3">{% for p in pagina.object_list %}<li><a class="text-snow hover:text-accent" href="{{ p.url }}">{{ p.title }}</a> · {{ p.date }}</li>{% endfor %}</ul>
-  <p class="mt-8">{% for n, url in pages %}<a href="{{ url }}"{% if n == pagina.number %} aria-current="page" class="text-accent"{% endif %}>{{ n }}</a> {% endfor %}</p>
-</main>
+  <main id="lista" class="mx-auto w-full max-w-5xl flex-1 px-5 pb-24 pt-10 md:px-10 md:pt-14">
+    <a href="{% home_url %}#{% block back_anchor %}projetos{% endblock %}" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-mist transition-colors hover:text-accent">
+      {% icon "seta-esquerda" size=16 stroke_width="2.2" %}
+      {% trans "Voltar ao início" %}
+    </a>
+    <div class="mt-8 max-w-2xl">
+      <h1 class="font-display text-4xl font-extrabold tracking-tight text-snow md:text-5xl">{{ page.title }}</h1>
+      {% if page.intro %}<p class="mt-4 text-lg leading-relaxed">{{ page.intro }}</p>{% endif %}
+    </div>
+
+    <div class="mt-12 space-y-5">
+      {% block rows %}{% for p in pagina.object_list %}{% include "includes/project_row.html" %}
+      {% endfor %}{% endblock %}
+    </div>
+
+    {% include "includes/pagination.html" %}
+    {% if pagina.paginator.count %}<p class="mt-4 text-center text-sm">{% block showing %}{% blocktrans with start=pagina.start_index end=pagina.end_index total=pagina.paginator.count %}Mostrando {{ start }}–{{ end }} de {{ total }} projetos{% endblocktrans %}{% endblock %}</p>{% endif %}
+  </main>
 {% endblock %}

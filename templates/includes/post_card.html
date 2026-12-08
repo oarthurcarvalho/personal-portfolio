@@ -1,0 +1,8 @@
+{% load i18n %}{% comment %}
+  Card de post da página inicial. Com artigo, o título vira um link que cobre o
+  card inteiro (after:absolute after:inset-0) e o rodapé mostra data e leitura.
+{% endcomment %}<article class="relative flex flex-col rounded-2xl border border-line bg-panel p-7 transition-colors hover:border-accent/60">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{{ p.category }}</p>
+            <h3 class="mt-3 font-display text-lg font-bold leading-snug text-snow">{% if p.has_article %}<a href="{{ p.url }}" class="transition-colors after:absolute after:inset-0 after:content-[''] hover:text-accent">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+            <p class="mt-auto pt-6 text-sm">{% if p.has_article %}{{ p.date|date:"j M Y" }} · {% blocktrans count minutos=p.reading_time %}{{ minutos }} min de leitura{% plural %}{{ minutos }} min de leitura{% endblocktrans %}{% else %}{% trans "Em breve" %}{% endif %}</p>
+          </article>

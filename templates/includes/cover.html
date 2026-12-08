@@ -1,0 +1,5 @@
+{% load wagtailimages_tags %}{% comment %}
+  Capa de projeto ou post. Parâmetros: page e formato ("card", "row" ou "article").
+  O {% image %} do Wagtail não aceita o tamanho numa variável, por isso o if.
+  preserve-svg: as capas provisórias do kit são SVG e continuam SVG.
+{% endcomment %}{% if page.cover %}{% if formato == "card" %}{% image page.cover fill-800x500 format-webp preserve-svg as img %}{% elif formato == "row" %}{% image page.cover fill-600x375 format-webp preserve-svg as img %}{% else %}{% image page.cover fill-1600x900 format-webp preserve-svg as img %}{% endif %}<img src="{{ img.url }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ page.cover_alt }}" class="{% if formato == 'article' %}block aspect-[16/9] w-full object-cover{% else %}block h-full w-full object-cover{% endif %}"{% if formato != "article" %} loading="lazy"{% endif %}>{% else %}<div class="h-full w-full bg-raised" aria-hidden="true"></div>{% endif %}

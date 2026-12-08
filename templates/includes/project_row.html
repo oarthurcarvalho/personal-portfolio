@@ -1,0 +1,10 @@
+{% load i18n portfolio_tags %}<article data-row class="grid gap-5 rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-accent/60 sm:grid-cols-[300px_minmax(0,1fr)] sm:gap-7 sm:p-5">
+        <div class="aspect-[16/10] overflow-hidden rounded-xl border border-line">{% include "includes/cover.html" with page=p formato="row" %}</div>
+        <div class="flex min-w-0 flex-col py-1">
+          <div class="flex items-center justify-between gap-3 text-xs font-semibold"><span class="text-accent">{{ p.primary_category_label }}</span><span>{{ p.year }} · {{ p.get_status_display }}</span></div>
+          <h2 class="mt-2 font-display text-xl font-bold leading-snug text-snow">{{ p.title }}</h2>
+          <p class="mt-2 text-sm leading-relaxed">{{ p.summary }}</p>
+          <ul class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-snow">{% for s in p.stack_list %}<li class="rounded-full bg-raised px-3 py-1">{{ s }}</li>{% endfor %}</ul>
+          <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">{% if p.has_article %}<a href="{{ p.url }}" class="inline-flex h-11 items-center gap-2 rounded-lg border border-line px-5 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">{% trans "Ler artigo completo" %} {% icon "seta-direita" size=16 stroke_width="2.2" %}</a>{% else %}<span class="inline-flex h-11 items-center rounded-lg border border-dashed border-line px-5 text-sm font-medium">{% trans "Artigo em breve" %}</span>{% endif %}{% if p.github_url %}<a href="{{ p.github_url }}" target="_blank" rel="noopener" class="inline-flex h-11 items-center gap-2 px-2 text-sm font-semibold text-mist transition-colors hover:text-accent">GitHub {% icon "link-externo" size=15 %}</a>{% endif %}</div>
+        </div>
+      </article>

@@ -1,11 +1,169 @@
 {% extends "base.html" %}
-{% comment %}PROVISÓRIO (Fase 3): só para a prévia do admin. A Fase 4 troca pelo index.html do protótipo.{% endcomment %}
-{% block content %}
-<main id="conteudo" class="mx-auto w-full max-w-site px-5 pb-24 pt-10 md:px-10">
-  <h1 class="font-display text-4xl font-extrabold text-snow">{{ page.hero_title }} <span class="text-accent">{{ page.hero_highlight }}</span></h1>
-  <h2 class="mt-10 font-display text-2xl font-bold text-snow">Projetos ({{ home_projects|length }})</h2>
-  <ul class="mt-4 space-y-2">{% for p in home_projects %}<li><a class="text-snow hover:text-accent" href="{{ p.url }}">{{ p.title }}</a> · {{ p.categories|join:" " }} · {{ p.date }}</li>{% endfor %}</ul>
-  <h2 class="mt-10 font-display text-2xl font-bold text-snow">Posts</h2>
-  <ul class="mt-4 space-y-2">{% for p in latest_posts %}<li><a class="text-snow hover:text-accent" href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
-</main>
-{% endblock %}
+{% load i18n static wagtailcore_tags wagtailimages_tags portfolio_tags %}
+{% block title %}Arthur Carvalho — {% trans "Cientista de Dados" %}{% endblock %}
+
+{% block content %}{% with s=settings.core.SiteSettings %}
+  <main id="conteudo">
+    <section id="inicio" class="scroll-mt-20">
+      <div class="mx-auto grid max-w-site items-center gap-12 px-5 py-16 md:grid-cols-[auto_1fr] md:gap-16 md:px-10 md:py-28 lg:gap-24">
+        <div class="flex justify-center">
+          <div class="relative h-56 w-56 sm:h-72 sm:w-72 lg:h-[23rem] lg:w-[23rem]">
+            <div class="absolute inset-0 grid place-items-center rounded-full bg-raised font-display text-7xl font-extrabold text-snow/60" aria-hidden="true">AC</div>
+            {% if page.photo %}{% image page.photo fill-736x736 format-webp as foto %}<img src="{{ foto.url }}" width="{{ foto.width }}" height="{{ foto.height }}" alt="{% trans 'Foto de Arthur Carvalho' %}" class="relative h-full w-full rounded-full object-cover">{% endif %}
+            <span class="absolute bottom-[12%] right-[6%] h-6 w-6 rounded-full border-[5px] border-ink bg-accent" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="text-center md:text-left">
+          <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-snow sm:text-5xl lg:text-[3.75rem]">{{ page.hero_title }} <span class="text-accent">{{ page.hero_highlight }}</span></h1>
+          <div class="hero-bio mx-auto mt-6 max-w-xl text-base leading-relaxed md:mx-0 md:text-lg">{{ page.hero_bio|richtext }}</div>
+          <div class="mt-9 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+            <a href="#contato" class="inline-flex h-12 items-center rounded-lg bg-accent px-7 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft">{% trans "Fale comigo" %}</a>
+            <a href="#projetos" class="inline-flex h-12 items-center rounded-lg border border-snow/30 px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">{% trans "Projetos" %}</a>
+            {# Currículo do idioma ativo (configurações do site). Sem PDF, o botão não aparece. #}
+            {% get_current_language as LANGUAGE_CODE %}
+            {% if LANGUAGE_CODE == "en" and s.cv_en %}{% include "includes/cv_button.html" with doc=s.cv_en %}{% elif LANGUAGE_CODE != "en" and s.cv_pt %}{% include "includes/cv_button.html" with doc=s.cv_pt %}{% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">{% trans "Sobre mim" %}</h2>
+          <p class="mt-4 leading-relaxed">{{ page.about_intro }}</p>
+        </div>
+        <ol class="mt-12 grid gap-5 md:grid-cols-3">
+          {% for step in page.about_steps %}
+          <li class="rounded-2xl border border-line bg-panel p-7">
+            <p class="font-display text-sm font-bold text-accent">{{ step.value.label }}</p>
+            <h3 class="mt-3 font-display text-lg font-bold text-snow">{{ step.value.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{{ step.value.text }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    <section id="skills" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">{% trans "Skills" %}</h2>
+          <p class="mt-4 leading-relaxed">{{ page.skills_intro }}</p>
+        </div>
+        <div class="mx-auto mt-14 max-w-4xl space-y-10">
+          {% for group in page.skills %}
+          <div>
+            <p class="mb-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-accent">{{ group.value.title }}</p>
+            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {% for skill in group.value.skills %}<li class="flex h-[4.5rem] items-center justify-center gap-3 rounded-xl border border-line bg-panel px-3 text-center font-display text-base font-bold leading-tight text-snow transition-colors hover:border-accent/60"><span class="flex items-center gap-2">{% if skill.devicon %}{% for cls in skill.devicon|split %}<i class="{{ cls }} shrink-0 text-[26px] leading-none text-snow" aria-hidden="true"></i>{% endfor %}{% elif skill.svg_icon %}{% icon skill.svg_icon size=26 class="shrink-0 text-snow" %}{% endif %}</span>{{ skill.name }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">{% trans "Projetos" %}</h2>
+          <p class="mt-4 leading-relaxed">{{ page.projects_intro }}</p>
+        </div>
+        <div role="tablist" aria-label="{% trans 'Filtrar projetos' %}" class="-mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
+          <button role="tab" data-filter="todos" aria-selected="true" class="h-10 shrink-0 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">{% trans "Todos" %}</button>
+          <button role="tab" data-filter="ml" aria-selected="false" class="h-10 shrink-0 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">{% trans "Machine Learning" %}</button>
+          <button role="tab" data-filter="analise" aria-selected="false" class="h-10 shrink-0 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">{% trans "Análise de Dados" %}</button>
+          <button role="tab" data-filter="eng" aria-selected="false" class="h-10 shrink-0 rounded-full bg-panel px-5 text-sm font-semibold text-mist transition-colors hover:text-snow aria-selected:bg-accent aria-selected:text-ink">{% trans "Engenharia de Dados" %}</button>
+        </div>
+        <div class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {% for p in home_projects %}{% include "includes/project_card.html" %}
+          {% endfor %}
+        </div>
+        <p id="empty-state" class="mt-12 hidden text-center">{% trans "Nenhum projeto nesta categoria ainda." %}</p>
+        {% if projects_index %}
+        <div class="mt-14 flex justify-center">
+          <a href="{{ projects_index.url }}" class="inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-panel px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">{% trans "Ver todos os projetos" %}
+            {% icon "seta-direita" size=16 stroke_width="2.2" %}
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section id="blog" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">{% trans "Blog" %}</h2>
+          <p class="mt-4 leading-relaxed">{{ page.blog_intro }}</p>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          {% for p in latest_posts %}{% include "includes/post_card.html" %}
+          {% endfor %}
+        </div>
+        {% if blog_index %}
+        <div class="mt-14 flex justify-center">
+          <a href="{{ blog_index.url }}" class="inline-flex h-12 items-center gap-2 rounded-lg border border-line bg-panel px-7 text-sm font-semibold text-snow transition-colors hover:border-accent hover:text-accent">{% trans "Ver todos os posts" %}
+            {% icon "seta-direita" size=16 stroke_width="2.2" %}
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section id="contato" class="scroll-mt-20">
+      <div class="mx-auto max-w-site px-5 py-20 md:px-10 md:py-24">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">{% trans "Contato" %}</h2>
+          <p class="mt-4 leading-relaxed">{{ page.contact_intro }}</p>
+        </div>
+        {# O envio pelo Web3Forms entra na Fase 9. Até lá, o formulário abre o app de e-mail. #}
+        <form id="contact-form" novalidate data-email="{{ s.email }}" class="mx-auto mt-10 max-w-2xl">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="nome" class="sr-only">{% trans "Nome" %}</label><input id="nome" name="nome" type="text" autocomplete="name" required placeholder="{% trans 'Seu nome' %}" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400"></div>
+            <div><label for="email" class="sr-only">{% trans "E-mail" %}</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="{% trans 'Seu e-mail' %}" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400"></div>
+            <div><label for="empresa" class="sr-only">{% trans "Empresa (opcional)" %}</label><input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="{% trans 'Empresa (opcional)' %}" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none"></div>
+            <div><label for="assunto" class="sr-only">{% trans "Assunto" %}</label><input id="assunto" name="assunto" type="text" placeholder="{% trans 'Assunto' %}" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none"></div>
+          </div>
+          <label for="mensagem" class="sr-only">{% trans "Mensagem" %}</label>
+          <textarea id="mensagem" name="mensagem" rows="6" required placeholder="{% trans 'Sua mensagem' %}" class="mt-4 w-full resize-y rounded-xl border border-line bg-panel px-4 py-3 text-snow placeholder:text-mist focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400"></textarea>
+          <div class="mt-6 flex flex-col items-center gap-4">
+            <button type="submit" class="inline-flex h-12 items-center gap-2 rounded-lg bg-accent px-8 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft disabled:opacity-60">{% trans "Enviar mensagem" %}
+              {% icon "seta-direita" size=16 stroke_width="2.2" %}
+            </button>
+            <p id="form-status" role="status" aria-live="polite" class="min-h-5 text-sm"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div data-close class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-line bg-panel sm:rounded-2xl">
+      <div id="modal-cover" class="aspect-[16/7] overflow-hidden border-b border-line"></div>
+      <button id="modal-close" type="button" aria-label="{% trans 'Fechar' %}" class="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-line bg-ink/90 text-snow transition-colors hover:border-accent hover:text-accent">
+        {% icon "fechar" size=18 %}
+      </button>
+      <div class="p-6 md:p-8">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span id="modal-cat" class="rounded-full bg-accent/15 px-3 py-1 text-accent"></span>
+          <span id="modal-year" class="rounded-full bg-raised px-3 py-1 text-snow"></span>
+          <span id="modal-status" class="rounded-full bg-raised px-3 py-1 text-mist"></span>
+        </div>
+        <h3 id="modal-title" class="mt-4 font-display text-2xl font-bold tracking-tight text-snow md:text-3xl"></h3>
+        <h4 class="mt-8 text-xs font-semibold uppercase tracking-[0.14em] text-accent">{% trans "O problema" %}</h4>
+        <p id="modal-problem" class="mt-2 leading-relaxed"></p>
+        <h4 class="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-accent">{% trans "Abordagem" %}</h4>
+        <ul id="modal-approach" class="mt-2 space-y-2 leading-relaxed"></ul>
+        <h4 class="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-accent">{% trans "Stack" %}</h4>
+        <ul id="modal-stack" class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-snow"></ul>
+        <div id="modal-links" class="mt-8 flex flex-wrap gap-3 border-t border-line pt-6" data-github="{{ s.github_url }}"></div>
+      </div>
+    </div>
+  </div>
+  {{ projects_data|json_script:"projects-data" }}
+{% endwith %}{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/home.js' %}" defer></script>{% endblock %}
