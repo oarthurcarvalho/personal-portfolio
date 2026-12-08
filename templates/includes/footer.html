@@ -1,0 +1,13 @@
+{% load i18n portfolio_tags %}{% with s=settings.core.SiteSettings %}
+  <footer class="border-t border-line bg-panel">
+    <div class="mx-auto flex max-w-site flex-col items-center gap-5 px-5 py-12 text-center text-sm">
+      <div class="flex items-center gap-2">
+        <a href="{{ s.github_url }}" target="_blank" rel="noopener" aria-label="GitHub" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent">{% icon "github" size=20 %}</a>
+        {% if s.linkedin_url %}<a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent">{% icon "linkedin" size=20 %}</a>{% endif %}
+        {% if s.email %}<a href="mailto:{{ s.email }}" aria-label="{% trans 'E-mail' %}" class="grid h-11 w-11 place-items-center rounded-full text-snow transition-colors hover:text-accent">{% icon "email" size=20 %}</a>{% endif %}
+      </div>
+      <p>{% trans "Feito com Django, Wagtail e Tailwind CSS por" %} <span class="font-semibold text-snow">Arthur Carvalho</span></p>
+      <p>© {% now "Y" %} Arthur Carvalho · {% trans "Cientista de Dados" %}</p>
+    </div>
+  </footer>
+{% endwith %}

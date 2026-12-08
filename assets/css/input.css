@@ -1,0 +1,51 @@
+/* CSS de entrada do Tailwind (cópia de design/kit/css/input.css + blocos do site).
+   Compile com: make css  (ou make dev, que recompila a cada mudança) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ink font-sans text-mist antialiased; }
+  ::selection { background: #F59E0B; color: #161616; }
+  :focus-visible { outline: 2px solid #F59E0B; outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+    /* Estilo do conteúdo do artigo (Markdown renderizado) */
+    .artigo { @apply text-base leading-8 text-mist md:text-[1.0625rem]; }
+    .artigo > * + * { @apply mt-6; }
+    .artigo h2 { @apply mt-16 scroll-mt-28 font-display text-2xl font-bold tracking-tight text-snow md:text-3xl; }
+    .artigo h3 { @apply mt-12 scroll-mt-28 font-display text-xl font-bold text-snow; }
+    .artigo h4 { @apply mt-10 font-display text-lg font-semibold text-snow; }
+    .artigo h2 + *, .artigo h3 + *, .artigo h4 + * { @apply mt-4; }
+    .artigo a { @apply text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent; }
+    .artigo strong { @apply font-semibold text-snow; }
+    .artigo ul { @apply list-disc space-y-2 pl-6 marker:text-accent; }
+    .artigo ol { @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-accent; }
+    .artigo li > ul, .artigo li > ol { @apply mt-2; }
+    .artigo ul:has(input[type="checkbox"]) { @apply list-none pl-1; }
+    .artigo input[type="checkbox"] { @apply mr-2 accent-[#F59E0B]; }
+    .artigo blockquote { @apply rounded-xl border border-line bg-panel px-6 py-5 text-snow/90; }
+    .artigo blockquote > * + * { @apply mt-3; }
+    .artigo :not(pre) > code { @apply rounded-md bg-raised px-1.5 py-0.5 font-mono text-[0.88em] text-accent; }
+    .artigo img { @apply mx-auto block h-auto max-w-full rounded-xl border border-line; }
+    .artigo figure { @apply my-10; }
+    .artigo figcaption { @apply mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-mist; }
+    .artigo hr { @apply my-14 border-line; }
+    .artigo .table-wrap { @apply overflow-x-auto rounded-xl border border-line; }
+    .artigo table { @apply w-full border-collapse text-left text-sm; }
+    .artigo th { @apply border-b border-line bg-panel px-4 py-3 font-semibold text-snow; }
+    .artigo td { @apply border-b border-line px-4 py-3 align-top; }
+    .artigo tr:last-child td { @apply border-b-0; }
+    .artigo .code-block { @apply my-8 overflow-hidden rounded-xl border border-line bg-[#1A1A1A]; }
+    .artigo .code-head { @apply flex items-center justify-between border-b border-line bg-panel px-4 py-2 font-mono text-xs text-mist; }
+    .artigo .code-copy { @apply inline-flex min-h-8 items-center gap-1.5 rounded-md px-2 font-sans font-semibold text-mist transition-colors hover:bg-raised hover:text-snow; }
+    .artigo pre { @apply m-0 overflow-x-auto p-5 font-mono text-[0.85rem] leading-7; }
+    .artigo code, .artigo pre { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+    /* Acrescentados ao kit: bloco "duas imagens" do StreamField e modal aberto */
+    .artigo .img-pair { @apply grid gap-4 sm:grid-cols-2; }
+    .artigo .img-pair img { @apply m-0 w-full; }
+    body.modal-open { overflow: hidden; }
+}

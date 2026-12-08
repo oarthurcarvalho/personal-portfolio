@@ -1,0 +1,10 @@
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}{% comment %}
+  Seletor PT | EN. Por enquanto, cada link leva à home do idioma.
+  Na Fase 8, a tag language_links passa a levar à mesma página no outro idioma.
+  São links, não botões: o site estático não tem a view set_language do Django.
+  Parâmetro: altura ("h-10" no desktop, "h-11" no celular).
+{% endcomment %}
+<div role="group" aria-label="{% trans 'Idioma' %}" class="flex {{ altura }} items-center rounded-lg border border-line p-1 text-xs font-semibold">
+  <a href="/" hreflang="pt-BR" lang="pt-BR" title="Português"{% if LANGUAGE_CODE != "en" %} aria-current="true"{% endif %} class="flex h-full items-center rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-[current=true]:bg-raised aria-[current=true]:text-snow">PT</a>
+  <a href="/en/" hreflang="en" lang="en" title="English"{% if LANGUAGE_CODE == "en" %} aria-current="true"{% endif %} class="flex h-full items-center rounded-md px-2.5 text-mist transition-colors hover:text-snow aria-[current=true]:bg-raised aria-[current=true]:text-snow">EN</a>
+</div>

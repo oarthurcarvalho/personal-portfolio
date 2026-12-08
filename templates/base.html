@@ -1,42 +1,42 @@
-{% load static wagtailcore_tags wagtailuserbar %}
+{% load static i18n wagtailcore_tags wagtailuserbar %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{% if LANGUAGE_CODE == 'en' %}en{% else %}pt-BR{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% if page %}{{ page.seo_title|default:page.title }} — Arthur Carvalho{% else %}Arthur Carvalho{% endif %}{% endblock %}</title>
+  {% block seo %}{% include "includes/seo.html" %}{% endblock %}
+  <meta name="theme-color" content="#161616">
 
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <title>
-            {% block title %}
-            {% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}
-            {% endblock %}
-            {% block title_suffix %}
-            {% wagtail_site as current_site %}
-            {% if current_site and current_site.site_name %}- {{ current_site.site_name }}{% endif %}
-            {% endblock %}
-        </title>
-        {% if page.search_description %}
-        <meta name="description" content="{{ page.search_description }}" />
-        {% endif %}
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {# Na prévia do admin, links abrem em outra aba em vez de navegar dentro do painel #}
+  {% if request.in_preview_panel %}<base target="_blank">{% endif %}
 
-        {# Force all links in the live preview panel to be opened in a new tab #}
-        {% if request.in_preview_panel %}
-        <base target="_blank">
-        {% endif %}
+  <link rel="icon" href="{% static 'favicon/favicon.ico' %}" sizes="32x32">
+  <link rel="icon" href="{% static 'favicon/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'favicon/apple-touch-icon.png' %}">
+  <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  {# Logos das tecnologias (Devicon, licença MIT) #}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.18.0/devicon.min.css">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
 
-        {% block extra_css %}
-        {# Override this in templates to add extra stylesheets #}
-        {% endblock %}
-    </head>
+<body class="{% block body_class %}{% endblock %}">
+  <a href="#{% block skip_target %}conteudo{% endblock %}" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">{% block skip_label %}{% trans "Pular para o conteúdo" %}{% endblock %}</a>
+  {% wagtailuserbar %}
 
-    <body class="{% block body_class %}{% endblock %}">
-        {% wagtailuserbar %}
+  {% include "includes/header.html" %}
 
-        {% block content %}{% endblock %}
+  {% block content %}{% endblock %}
 
+  {% include "includes/footer.html" %}
 
-        {% block extra_js %}
-        {# Override this in templates to add extra javascript #}
-        {% endblock %}
-    </body>
+  {{ js_strings|json_script:"i18n" }}
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
 </html>

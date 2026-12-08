@@ -1,0 +1,42 @@
+{% load i18n portfolio_tags %}{% home_url as home %}{% with s=settings.core.SiteSettings %}
+  <header class="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
+    <nav class="mx-auto flex h-20 max-w-site items-center justify-between px-5 md:px-10" aria-label="{% trans 'Navegação principal' %}">
+      <a href="{{ home }}" aria-label="{% trans 'Arthur Carvalho, início' %}" class="font-display text-3xl font-extrabold tracking-tighter text-snow">AC<span class="text-accent">.</span></a>
+
+      <div class="hidden items-center gap-8 md:flex">
+        <ul class="flex items-center gap-8 text-sm font-medium">
+          <li><a data-nav href="{{ home }}#sobre" class="transition-colors hover:text-snow data-[active=true]:text-accent">{% trans "Sobre" %}</a></li>
+          <li><a data-nav href="{{ home }}#skills" class="transition-colors hover:text-snow data-[active=true]:text-accent">{% trans "Skills" %}</a></li>
+          <li><a data-nav href="{{ home }}#projetos" class="transition-colors hover:text-snow data-[active=true]:text-accent">{% trans "Projetos" %}</a></li>
+          <li><a data-nav href="{{ home }}#blog" class="transition-colors hover:text-snow data-[active=true]:text-accent">{% trans "Blog" %}</a></li>
+          <li><a data-nav href="{{ home }}#contato" class="transition-colors hover:text-snow data-[active=true]:text-accent">{% trans "Contato" %}</a></li>
+        </ul>
+        <div class="flex items-center gap-4 border-l border-line pl-5">
+          {% include "includes/lang_switch.html" with altura="h-10" %}
+          <div class="flex items-center gap-1">
+            <a href="{{ s.github_url }}" target="_blank" rel="noopener" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-lg text-snow transition-colors hover:text-accent">{% icon "github" size=20 %}</a>
+            {% if s.linkedin_url %}<a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="grid h-10 w-10 place-items-center rounded-lg text-snow transition-colors hover:text-accent">{% icon "linkedin" size=20 %}</a>{% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 md:hidden">
+        {% include "includes/lang_switch.html" with altura="h-11" %}
+        <button id="menu-btn" type="button" class="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-snow md:hidden" aria-controls="menu-mobile" aria-expanded="false" aria-label="{% trans 'Abrir menu' %}">
+          {% icon "menu" size=22 id="icon-open" %}
+          {% icon "fechar" size=22 id="icon-close" class="hidden" %}
+        </button>
+      </div>
+    </nav>
+
+    <div id="menu-mobile" class="hidden border-t border-line bg-ink md:hidden">
+      <ul class="mx-auto flex max-w-site flex-col px-5 py-3 text-base font-medium">
+        <li><a href="{{ home }}#sobre" class="block py-3 text-snow">{% trans "Sobre" %}</a></li>
+        <li><a href="{{ home }}#skills" class="block py-3 text-snow">{% trans "Skills" %}</a></li>
+        <li><a href="{{ home }}#projetos" class="block py-3 text-snow">{% trans "Projetos" %}</a></li>
+        <li><a href="{{ home }}#blog" class="block py-3 text-snow">{% trans "Blog" %}</a></li>
+        <li><a href="{{ home }}#contato" class="block py-3 text-accent">{% trans "Contato" %}</a></li>
+      </ul>
+    </div>
+  </header>
+{% endwith %}
