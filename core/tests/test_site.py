@@ -16,8 +16,9 @@ from django.conf import settings
 from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
 from wagtail.images import get_image_model
-from wagtail.models import Locale
+from wagtail.models import Locale, Page
 from wagtail_localize.models import StringSegment, TranslationSource
+from wagtail_localize.operations import TranslationCreator
 
 from blog.models import BlogIndexPage, PostPage
 from core.choices import PROJECT_CATEGORIES
@@ -77,6 +78,23 @@ class SiteTests(TestCase):
         en = self.home.copy_for_translation(Locale.objects.get(language_code="en"))
         en.save_revision().publish()
         return en
+
+    def translate_site(self):
+        """Traduz a árvore inteira como o botão Traduzir do admin (sem DeepL).
+
+        A lista de projetos em inglês passa a ter o slug "projects", como pede o guia.
+        O wagtail-localize só publica no commit da transação (on_commit), que
+        nunca acontece dentro de um TestCase. O captureOnCommitCallbacks executa
+        a publicação página por página, como no admin. Acumulando tudo para o fim,
+        a home seria publicada com uma cópia antiga, sem os filhos.
+        """
+        creator = TranslationCreator(user=None, target_locales=[Locale.objects.get(language_code="en")])
+        for page in Page.objects.descendant_of(self.home, inclusive=True).order_by("path").specific():
+            with self.captureOnCommitCallbacks(execute=True):
+                creator.create_translations(page)
+        index = ProjectIndexPage.objects.get(locale__language_code="en")
+        index.slug = "projects"
+        index.save_revision().publish()
 
     # ------------------------------------------------------------ testes
 
@@ -164,6 +182,39 @@ class SiteTests(TestCase):
         sitemap = self.client.get("/sitemap.xml")
         self.assertContains(sitemap, f'hreflang="pt-br" href="{SITE_URL}/"')
         self.assertContains(sitemap, f'hreflang="en" href="{SITE_URL}/en/"')
+
+    def test_language_switch(self):
+        # Sem nenhuma página em inglês, o seletor e o hreflang não aparecem.
+        resp = self.client.get("/")
+        self.assertNotContains(resp, 'hreflang="en"')
+
+        self.translate_site()
+        pairs = [("/", "/en/"), ("/projetos/brawl/", "/en/projects/brawl/"),
+                 ("/projetos/pagina/2/", "/en/projects/page/2/"), ("/blog/", "/en/blog/")]
+        for pt, en in pairs:
+            with self.subTest(pagina=pt):
+                resp_pt, resp_en = self.client.get(pt), self.client.get(en)
+                # Seletor: leva à mesma página no outro idioma e marca o idioma ativo.
+                self.assertContains(resp_pt, f'href="{en}" hreflang="en"')
+                self.assertContains(resp_pt, f'href="{pt}" hreflang="pt-BR" lang="pt-BR" title="Português" aria-current="true"')
+                self.assertContains(resp_en, f'href="{pt}" hreflang="pt-BR"')
+                self.assertContains(resp_en, f'href="{en}" hreflang="en" lang="en" title="English" aria-current="true"')
+                # hreflang no <head>, com x-default apontando para o português.
+                for resp in (resp_pt, resp_en):
+                    self.assertContains(resp, f'<link rel="alternate" hreflang="pt-BR" href="{SITE_URL}{pt}">')
+                    self.assertContains(resp, f'<link rel="alternate" hreflang="en" href="{SITE_URL}{en}">')
+                    self.assertContains(resp, f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{pt}">')
+
+        # Página ainda sem tradução: o EN leva à home em inglês, sem hreflang.
+        self.add_project("so-em-portugues", dt.date(2027, 1, 1), ["ml"])
+        resp = self.client.get("/projetos/so-em-portugues/")
+        self.assertContains(resp, 'href="/en/" hreflang="en"')
+        self.assertNotContains(resp, '<link rel="alternate"')
+
+        # Interface traduzida pelo locale/en (precisa do .mo: make mensagens).
+        resp = self.client.get("/en/")
+        self.assertContains(resp, "Skip to content")
+        self.assertNotContains(resp, "Pular para o conteúdo")
 
     def test_code_not_translated(self):
         code = 'import pandas as pd\ndf = pd.read_csv("vendas.csv")\nprint(df.shape)'

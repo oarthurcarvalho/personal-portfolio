@@ -1,0 +1,317 @@
+# Textos da interface em inglês (arthurcarvalho.me).
+# Textos novos: make traducoes, traduza os msgstr vazios e rode make mensagens.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: arthurcarvalho.me\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 14:15-0300\n"
+"PO-Revision-Date: 2026-12-10 14:20-0300\n"
+"Last-Translator: Arthur Carvalho\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: core/choices.py:5 templates/home/home_page.html:76
+msgid "Machine Learning"
+msgstr "Machine Learning"
+
+#: core/choices.py:6 templates/home/home_page.html:77
+msgid "Análise de Dados"
+msgstr "Data Analysis"
+
+#: core/choices.py:7 templates/home/home_page.html:78
+msgid "Engenharia de Dados"
+msgstr "Data Engineering"
+
+#: core/choices.py:11
+msgid "Em andamento"
+msgstr "In progress"
+
+#: core/choices.py:12
+msgid "Concluído"
+msgstr "Completed"
+
+#: core/choices.py:13 templates/includes/post_card.html:7
+#: templates/includes/post_row.html:2
+msgid "Em breve"
+msgstr "Coming soon"
+
+#: core/choices.py:14
+msgid "Em produção"
+msgstr "In production"
+
+#: core/context_processors.py:11 templates/includes/header.html:25
+msgid "Abrir menu"
+msgstr "Open menu"
+
+#: core/context_processors.py:12
+msgid "Fechar menu"
+msgstr "Close menu"
+
+#: core/context_processors.py:13 templates/blocks/code.html:3
+msgid "Copiar"
+msgstr "Copy"
+
+#: core/context_processors.py:14
+msgid "Copiado!"
+msgstr "Copied!"
+
+#: core/context_processors.py:15 templates/projects/project_page.html:16
+msgid "Ver no GitHub"
+msgstr "View on GitHub"
+
+#: core/context_processors.py:16
+msgid "Perfil no GitHub"
+msgstr "GitHub profile"
+
+#: core/context_processors.py:17 templates/includes/project_row.html:8
+msgid "Ler artigo completo"
+msgstr "Read full article"
+
+#: core/context_processors.py:18 templates/includes/article_base.html:39
+#: templates/includes/project_row.html:8
+msgid "Artigo em breve"
+msgstr "Article coming soon"
+
+#: core/context_processors.py:19 templates/projects/project_page.html:17
+msgid "Demo"
+msgstr "Demo"
+
+#: core/context_processors.py:20
+msgid "Preencha nome, um e-mail válido e a mensagem."
+msgstr "Please fill in your name, a valid email and a message."
+
+#: core/context_processors.py:21
+msgid "Mensagem enviada. Obrigado!"
+msgstr "Message sent. Thank you!"
+
+#: core/context_processors.py:22
+msgid "Abrindo seu app de e-mail…"
+msgstr "Opening your email app…"
+
+#: core/context_processors.py:23
+msgid "Não foi possível enviar agora. Tente pelo e-mail no rodapé."
+msgstr "Couldn't send it right now. Try the email in the footer."
+
+#: core/context_processors.py:24
+msgid "Contato pelo portfólio"
+msgstr "Contact from the portfolio"
+
+#: templates/base.html:29
+msgid "Pular para o conteúdo"
+msgstr "Skip to content"
+
+#: templates/blocks/code.html:2
+msgid "código"
+msgstr "code"
+
+#: templates/blog/blog_index_page.html:8
+#, python-format
+msgid "Mostrando %(start)s–%(end)s de %(total)s posts"
+msgstr "Showing %(start)s–%(end)s of %(total)s posts"
+
+#: templates/blog/post_page.html:4
+msgid "Voltar aos posts"
+msgstr "Back to posts"
+
+#: templates/blog/post_page.html:11
+msgid "Gostou do post?"
+msgstr "Enjoyed the post?"
+
+#: templates/blog/post_page.html:13
+msgid "Ver outros posts"
+msgstr "See other posts"
+
+#: templates/home/home_page.html:3 templates/includes/footer.html:10
+msgid "Cientista de Dados"
+msgstr "Data Scientist"
+
+#: templates/home/home_page.html:12
+msgid "Foto de Arthur Carvalho"
+msgstr "Photo of Arthur Carvalho"
+
+#: templates/home/home_page.html:20 templates/includes/article_base.html:46
+msgid "Fale comigo"
+msgstr "Get in touch"
+
+#: templates/home/home_page.html:21 templates/home/home_page.html:71
+#: templates/includes/header.html:10 templates/includes/header.html:36
+msgid "Projetos"
+msgstr "Projects"
+
+#: templates/home/home_page.html:33
+msgid "Sobre mim"
+msgstr "About me"
+
+#: templates/home/home_page.html:51 templates/includes/header.html:9
+#: templates/includes/header.html:35
+msgid "Skills"
+msgstr "Skills"
+
+#: templates/home/home_page.html:74
+msgid "Filtrar projetos"
+msgstr "Filter projects"
+
+#: templates/home/home_page.html:75
+msgid "Todos"
+msgstr "All"
+
+#: templates/home/home_page.html:84
+msgid "Nenhum projeto nesta categoria ainda."
+msgstr "No projects in this category yet."
+
+#: templates/home/home_page.html:87
+msgid "Ver todos os projetos"
+msgstr "See all projects"
+
+#: templates/home/home_page.html:98 templates/includes/header.html:11
+#: templates/includes/header.html:37
+msgid "Blog"
+msgstr "Blog"
+
+#: templates/home/home_page.html:107
+msgid "Ver todos os posts"
+msgstr "See all posts"
+
+#: templates/home/home_page.html:118 templates/includes/header.html:12
+#: templates/includes/header.html:38
+msgid "Contato"
+msgstr "Contact"
+
+#: templates/home/home_page.html:124
+msgid "Nome"
+msgstr "Name"
+
+#: templates/home/home_page.html:124
+msgid "Seu nome"
+msgstr "Your name"
+
+#: templates/home/home_page.html:125 templates/includes/footer.html:7
+msgid "E-mail"
+msgstr "Email"
+
+#: templates/home/home_page.html:125
+msgid "Seu e-mail"
+msgstr "Your email"
+
+#: templates/home/home_page.html:126
+msgid "Empresa (opcional)"
+msgstr "Company (optional)"
+
+#: templates/home/home_page.html:127
+msgid "Assunto"
+msgstr "Subject"
+
+#: templates/home/home_page.html:129
+msgid "Mensagem"
+msgstr "Message"
+
+#: templates/home/home_page.html:130
+msgid "Sua mensagem"
+msgstr "Your message"
+
+#: templates/home/home_page.html:132
+msgid "Enviar mensagem"
+msgstr "Send message"
+
+#: templates/home/home_page.html:146
+msgid "Fechar"
+msgstr "Close"
+
+#: templates/home/home_page.html:156
+msgid "O problema"
+msgstr "The problem"
+
+#: templates/home/home_page.html:158
+msgid "Abordagem"
+msgstr "Approach"
+
+#: templates/home/home_page.html:160
+msgid "Stack"
+msgstr "Stack"
+
+#: templates/includes/article_base.html:9
+msgid "Pular para o artigo"
+msgstr "Skip to article"
+
+#: templates/includes/article_base.html:23 templates/includes/post_card.html:7
+#: templates/includes/post_row.html:2
+#, python-format
+msgid "%(minutos)s min de leitura"
+msgid_plural "%(minutos)s min de leitura"
+msgstr[0] "%(minutos)s min read"
+msgstr[1] "%(minutos)s min read"
+
+#: templates/includes/cv_button.html:3
+msgid "Baixar currículo"
+msgstr "Download CV"
+
+#: templates/includes/footer.html:9
+msgid "Feito com Django, Wagtail e Tailwind CSS por"
+msgstr "Built with Django, Wagtail and Tailwind CSS by"
+
+#: templates/includes/header.html:3
+msgid "Navegação principal"
+msgstr "Main navigation"
+
+#: templates/includes/header.html:4
+msgid "Arthur Carvalho, início"
+msgstr "Arthur Carvalho, home"
+
+#: templates/includes/header.html:8 templates/includes/header.html:34
+msgid "Sobre"
+msgstr "About"
+
+#: templates/includes/lang_switch.html:8
+msgid "Idioma"
+msgstr "Language"
+
+#: templates/includes/pagination.html:5
+msgid "Paginação"
+msgstr "Pagination"
+
+#: templates/includes/pagination.html:6
+msgid "Anterior"
+msgstr "Previous"
+
+#: templates/includes/pagination.html:8
+msgid "Próxima"
+msgstr "Next"
+
+#: templates/includes/project_card.html:5
+msgid "Ver case"
+msgstr "View case"
+
+#: templates/projects/project_index_page.html:3
+#, python-format
+msgid "página %(n)s"
+msgstr "page %(n)s"
+
+#: templates/projects/project_index_page.html:6
+msgid "Pular para a lista"
+msgstr "Skip to list"
+
+#: templates/projects/project_index_page.html:12
+msgid "Voltar ao início"
+msgstr "Back to home"
+
+#: templates/projects/project_index_page.html:25
+#, python-format
+msgid "Mostrando %(start)s–%(end)s de %(total)s projetos"
+msgstr "Showing %(start)s–%(end)s of %(total)s projects"
+
+#: templates/projects/project_page.html:4
+msgid "Voltar aos projetos"
+msgstr "Back to projects"
+
+#: templates/projects/project_page.html:22
+msgid "Gostou do projeto?"
+msgstr "Enjoyed the project?"
+
+#: templates/projects/project_page.html:24
+msgid "Ver outros projetos"
+msgstr "See other projects"

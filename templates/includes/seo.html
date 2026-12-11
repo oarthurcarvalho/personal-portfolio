@@ -1,3 +1,5 @@
-{% comment %}Versão mínima. Canonical, Open Graph e hreflang entram nas Fases 8 e 10.{% endcomment %}
+{% load portfolio_tags %}{% comment %}Versão parcial. Canonical e Open Graph entram na Fase 10.{% endcomment %}
 {% if page.search_description %}<meta name="description" content="{{ page.search_description }}">
 {% elif page.summary %}<meta name="description" content="{{ page.summary }}">{% endif %}
+{% alternate_links as alternates %}{% for a in alternates %}
+<link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ a.url }}">{% endfor %}
