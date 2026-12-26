@@ -7,14 +7,19 @@ teste acrescenta o que precisa e tudo é desfeito ao fim dele. As imagens vão
 para uma pasta temporária, nunca para o media/ de verdade.
 """
 import datetime as dt
+import json
+import re
 import shutil
 import tempfile
-from io import StringIO
+from html import unescape
+from io import BytesIO, StringIO
 from pathlib import Path
 
 from django.conf import settings
+from django.core.files.images import ImageFile
 from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
+from PIL import Image as PILImage
 from wagtail.images import get_image_model
 from wagtail.models import Locale, Page
 from wagtail_localize.models import StringSegment, TranslationSource
@@ -32,6 +37,24 @@ SITE_URL = "https://arthurcarvalho.me"
 
 def tearDownModule():
     shutil.rmtree(MEDIA_TMP, ignore_errors=True)
+
+
+def make_jpeg(title):
+    """Imagem JPEG de verdade (as capas do seed são SVG)."""
+    buf = BytesIO()
+    PILImage.new("RGB", (1600, 900), (230, 160, 40)).save(buf, "JPEG")
+    return get_image_model().objects.create(title=title, file=ImageFile(buf, name=f"{title}.jpg"))
+
+
+def meta(html, name, attr="property"):
+    """content da <meta property|name="..."> ou None."""
+    m = re.search(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)">', html)
+    return unescape(m.group(1)) if m else None
+
+
+def json_ld(html):
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    return json.loads(m.group(1)) if m else None
 
 
 @override_settings(MEDIA_ROOT=MEDIA_TMP)
@@ -215,6 +238,60 @@ class SiteTests(TestCase):
         resp = self.client.get("/en/")
         self.assertContains(resp, "Skip to content")
         self.assertNotContains(resp, "Pular para o conteúdo")
+
+    def test_seo(self):
+        # Home: título fixo, descrição da bio, canonical, Person no JSON-LD.
+        html = self.client.get("/").content.decode()
+        self.assertIn("<title>Arthur Carvalho — Cientista de Dados</title>", html)
+        self.assertEqual(meta(html, "og:title"), "Arthur Carvalho — Cientista de Dados")
+        self.assertTrue(meta(html, "description", attr="name"))
+        self.assertIn(f'<link rel="canonical" href="{SITE_URL}/">', html)
+        self.assertEqual(meta(html, "og:type"), "website")
+        self.assertEqual(meta(html, "og:locale"), "pt_BR")
+        self.assertEqual(json_ld(html)["@type"], "Person")
+        # Capas do seed são SVG e não há imagem padrão: nenhuma og:image.
+        self.assertIsNone(meta(html, "og:image"))
+
+        # Artigo com capa JPEG: og:image absoluta em 1200×630, Article no JSON-LD.
+        page = self.add_project("seo", dt.date(2027, 1, 1), ["ml"], body=[("text", "<p>Texto.</p>")])
+        page.cover, page.cover_alt = make_jpeg("capa-seo"), "Capa do teste"
+        page.save_revision().publish()
+        html = self.client.get("/projetos/seo/").content.decode()
+        self.assertEqual(meta(html, "og:type"), "article")
+        self.assertEqual(meta(html, "og:title"), "Projeto seo")
+        self.assertEqual(meta(html, "og:description"), "Resumo.")
+        self.assertEqual(meta(html, "og:url"), f"{SITE_URL}/projetos/seo/")
+        image = meta(html, "og:image")
+        self.assertRegex(image, rf"^{SITE_URL}/media/images/capa-seo.*fill-1200x630.*\.jpg$")
+        self.assertEqual((meta(html, "og:image:width"), meta(html, "og:image:height")), ("1200", "630"))
+        self.assertEqual(meta(html, "og:image:alt"), "Capa do teste")
+        data = json_ld(html)
+        self.assertEqual((data["@type"], data["headline"], data["datePublished"], data["image"]),
+                         ("Article", "Projeto seo", "2027-01-01", image))
+
+        # Sem capa utilizável, vale a imagem padrão das configurações.
+        site_settings = SiteSettings.for_site(self.home.get_site())
+        site_settings.share_image = make_jpeg("padrao")
+        site_settings.save()
+        html = self.client.get("/projetos/brawl/").content.decode()
+        self.assertIn("/media/images/padrao", meta(html, "og:image"))
+        self.assertIsNone(json_ld(html), "projeto sem artigo não leva Article")
+
+        # Canonical da página 2 da lista; a 404 não tem canonical.
+        html = self.client.get("/projetos/pagina/2/").content.decode()
+        self.assertIn(f'<link rel="canonical" href="{SITE_URL}/projetos/pagina/2/">', html)
+        self.assertNotIn('rel="canonical"', self.client.get("/nao-existe/").content.decode())
+
+        # Título com </script> não fecha o <script> do JSON-LD.
+        page.title = "A </script><b>x</b>"
+        page.save_revision().publish()
+        html = self.client.get("/projetos/seo/").content.decode()
+        self.assertEqual(json_ld(html)["headline"], "A </script><b>x</b>")
+        self.assertNotIn("</script><b>", html)
+
+        # Inglês: og:locale en_US.
+        self.translate_home()
+        self.assertEqual(meta(self.client.get("/en/").content.decode(), "og:locale"), "en_US")
 
     def test_contact_form(self):
         # Sem chave: nenhum campo do Web3Forms, e o home.js cai no mailto.

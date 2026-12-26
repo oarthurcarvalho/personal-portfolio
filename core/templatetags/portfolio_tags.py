@@ -1,12 +1,16 @@
+import json
 import re
 
 from django import template
 from django.conf import settings
 from django.template.loader import render_to_string
-from django.utils.html import format_html_join
+from django.utils.html import format_html_join, strip_tags
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext
 from markdown_it import MarkdownIt
 from wagtail.models import Locale, Page, Site
+
+from core.models import SiteSettings
 
 register = template.Library()
 
@@ -100,6 +104,115 @@ def alternate_links(context):
     links.sort(key=lambda link: link["hreflang"] != "pt-BR")  # português primeiro
     links.append({"hreflang": "x-default", "url": links[0]["url"]})
     return links
+
+
+SITE_NAME = "Arthur Carvalho"
+OG_IMAGE_SPEC = "fill-1200x630|format-jpeg"  # JPEG: algumas redes não mostram WebP na prévia
+
+
+@register.simple_tag(takes_context=True)
+def seo_meta(context):
+    """Dados do <head> para buscadores e redes sociais (includes/seo.html).
+
+    Devolve title, description, canonical, og_type, og_locale, image (url, width,
+    height, alt) e json_ld (o <script> pronto). URLs sempre absolutas, com o
+    root_url do Site: no site estático não há servidor para completar o domínio.
+    """
+    page = context.get("page")
+    request = context.get("request")
+    if not isinstance(page, Page) or request is None:
+        return {}
+    page = page.specific
+    site = page.get_site()
+    root_url = site.root_url
+    site_settings = SiteSettings.for_site(site)
+    is_home = page.depth == 2  # filha direta da raiz: a home de cada idioma
+    is_article = hasattr(page, "has_article")
+
+    if is_home:
+        title = f"{SITE_NAME} — {gettext('Cientista de Dados')}"
+    else:
+        title = page.seo_title or page.title
+
+    meta = {
+        "title": title,
+        "description": _description(page),
+        "canonical": root_url + request.path,
+        "og_type": "article" if is_article else "website",
+        "og_locale": "pt_BR" if page.locale.language_code.startswith("pt") else "en_US",
+        "site_name": SITE_NAME,
+        "image": _og_image(page, site_settings, root_url),
+    }
+    meta["json_ld"] = _json_ld(page, site_settings, meta, root_url, is_home, is_article)
+    return meta
+
+
+def _description(page):
+    """search_description; sem ela, o resumo (artigos), o texto de apoio (listas)
+    ou a bio (home), nessa ordem."""
+    for value in (
+        page.search_description,
+        getattr(page, "summary", ""),
+        getattr(page, "intro", ""),
+        strip_tags(str(getattr(page, "hero_bio", ""))),
+    ):
+        if value and value.strip():
+            return " ".join(value.split())
+    return ""
+
+
+def _og_image(page, site_settings, root_url):
+    """Capa da página em 1200×630 JPEG; sem capa, a imagem padrão das configurações.
+
+    Capas em SVG (as provisórias do kit) ficam de fora: as redes não mostram SVG
+    na prévia e o Wagtail não converte SVG para JPEG.
+    """
+    candidates = [
+        (getattr(page, "cover", None), getattr(page, "cover_alt", "")),
+        (site_settings.share_image, ""),
+    ]
+    for image, alt in candidates:
+        if image is not None and not image.is_svg():
+            r = image.get_rendition(OG_IMAGE_SPEC)
+            return {"url": root_url + r.url, "width": r.width, "height": r.height, "alt": alt}
+    return None
+
+
+def _json_ld(page, site_settings, meta, root_url, is_home, is_article):
+    """Dados estruturados (schema.org): Person na home, Article nos artigos."""
+    home_url = root_url + page.get_site().root_page.localized.url
+    if is_home:
+        data = {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": SITE_NAME,
+            "url": meta["canonical"],
+            "jobTitle": page.hero_highlight,
+            "sameAs": [u for u in (site_settings.github_url, site_settings.linkedin_url) if u],
+        }
+        if page.photo and not page.photo.is_svg():
+            data["image"] = root_url + page.photo.get_rendition("fill-736x736|format-jpeg").url
+    elif is_article and page.has_article:
+        data = {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": page.title,
+            "description": meta["description"],
+            "datePublished": page.date.isoformat(),
+            "inLanguage": "pt-BR" if meta["og_locale"] == "pt_BR" else "en",
+            "url": meta["canonical"],
+            "author": {"@type": "Person", "name": SITE_NAME, "url": home_url},
+        }
+        if meta["image"]:
+            data["image"] = meta["image"]["url"]
+    else:
+        return ""
+    # Escapa <, > e & como o json_script do Django: o texto nunca fecha o <script>.
+    payload = json.dumps(data, ensure_ascii=False).translate(_JSON_SCRIPT_ESCAPES)
+    return mark_safe(f'<script type="application/ld+json">{payload}</script>')
+
+
+_JSON_SCRIPT_ESCAPES = {ord(">"): "\\u003E", ord("<"): "\\u003C", ord("&"): "\\u0026"}
 
 
 @register.filter
