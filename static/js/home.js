@@ -96,14 +96,29 @@
   });
 
   /* ---------- formulário de contato ----------
-     Por enquanto abre o app de e-mail (mailto). O envio pelo Web3Forms entra na Fase 9. */
+     Com a chave do Web3Forms no HTML (campo access_key), envia pela API deles.
+     Sem a chave, abre o app de e-mail (mailto), como no protótipo. */
+  const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
   const form = $('#contact-form');
   const statusEl = $('#form-status');
+  const submitBtn = $('button[type="submit"]', form);
   function setStatus(msg, ok) {
     statusEl.textContent = msg;
     statusEl.className = 'min-h-5 text-sm ' + (ok ? 'text-accent' : 'text-red-300');
   }
-  form.addEventListener('submit', (e) => {
+  async function sendWeb3Forms(data) {
+    // Assunto preenchido vira o assunto do e-mail; vazio, fica o padrão do campo oculto.
+    if (data.assunto.trim()) data.subject = data.assunto.trim();
+    // A documentação do Web3Forms pede JSON nas chamadas por JavaScript.
+    const res = await fetch(WEB3FORMS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.success) throw new Error(json.message || res.status);
+  }
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '');
@@ -112,6 +127,19 @@
     $('#mensagem').setAttribute('aria-invalid', String(!data.mensagem.trim()));
     if (!data.nome.trim() || !data.mensagem.trim() || !emailOk) {
       setStatus(T.formInvalid, false);
+      return;
+    }
+    if (data.access_key) {
+      submitBtn.disabled = true;
+      try {
+        await sendWeb3Forms(data);
+        form.reset();
+        setStatus(T.formSent, true);
+      } catch {
+        setStatus(T.formError, false);
+      } finally {
+        submitBtn.disabled = false;
+      }
       return;
     }
     if (!form.dataset.email) {

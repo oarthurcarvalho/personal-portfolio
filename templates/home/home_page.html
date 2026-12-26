@@ -118,8 +118,14 @@
           <h2 class="font-display text-3xl font-bold tracking-tight text-snow md:text-4xl">{% trans "Contato" %}</h2>
           <p class="mt-4 leading-relaxed">{{ page.contact_intro }}</p>
         </div>
-        {# O envio pelo Web3Forms entra na Fase 9. Até lá, o formulário abre o app de e-mail. #}
+        {# Com a chave do Web3Forms, o home.js envia pela API; sem ela, abre o app de e-mail. #}
         <form id="contact-form" novalidate data-email="{{ s.email }}" class="mx-auto mt-10 max-w-2xl">
+          {% if s.web3forms_key %}
+          <input type="hidden" name="access_key" value="{{ s.web3forms_key }}">
+          <input type="hidden" name="from_name" value="Portfólio arthurcarvalho.me">
+          <input type="hidden" name="subject" value="{% trans 'Contato pelo portfólio' %}">
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+          {% endif %}
           <div class="grid gap-4 sm:grid-cols-2">
             <div><label for="nome" class="sr-only">{% trans "Nome" %}</label><input id="nome" name="nome" type="text" autocomplete="name" required placeholder="{% trans 'Seu nome' %}" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400"></div>
             <div><label for="email" class="sr-only">{% trans "E-mail" %}</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="{% trans 'Seu e-mail' %}" class="h-12 w-full rounded-xl border border-line bg-panel px-4 text-snow placeholder:text-mist focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400"></div>

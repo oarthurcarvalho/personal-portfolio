@@ -22,7 +22,7 @@ from wagtail_localize.operations import TranslationCreator
 
 from blog.models import BlogIndexPage, PostPage
 from core.choices import PROJECT_CATEGORIES
-from core.models import PostCategory
+from core.models import PostCategory, SiteSettings
 from home.models import HOME_LATEST_POSTS, HOME_PROJECTS_PER_FILTER, HomePage
 from projects.models import ProjectCategory, ProjectIndexPage, ProjectPage
 
@@ -215,6 +215,28 @@ class SiteTests(TestCase):
         resp = self.client.get("/en/")
         self.assertContains(resp, "Skip to content")
         self.assertNotContains(resp, "Pular para o conteúdo")
+
+    def test_contact_form(self):
+        # Sem chave: nenhum campo do Web3Forms, e o home.js cai no mailto.
+        resp = self.client.get("/")
+        self.assertNotContains(resp, 'name="access_key"')
+        self.assertNotContains(resp, 'name="botcheck"')
+
+        site_settings = SiteSettings.for_site(self.home.get_site())
+        site_settings.web3forms_key = "chave-de-teste"
+        site_settings.save()
+
+        resp = self.client.get("/")
+        form = resp.content.decode().split('id="contact-form"')[1].split("</form>")[0]
+        for field in (
+            '<input type="hidden" name="access_key" value="chave-de-teste">',
+            '<input type="hidden" name="from_name" value="Portfólio arthurcarvalho.me">',
+            '<input type="hidden" name="subject" value="Contato pelo portfólio">',
+            'name="botcheck"',
+        ):
+            self.assertIn(field, form)
+        # O e-mail precisa se chamar "email": o Web3Forms usa esse campo como resposta.
+        self.assertIn('name="email"', form)
 
     def test_code_not_translated(self):
         code = 'import pandas as pd\ndf = pd.read_csv("vendas.csv")\nprint(df.shape)'
