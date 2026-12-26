@@ -33,6 +33,14 @@ from projects.models import ProjectCategory, ProjectIndexPage, ProjectPage
 
 MEDIA_TMP = tempfile.mkdtemp(prefix="portfolio-test-media-")
 SITE_URL = "https://arthurcarvalho.me"
+KIT_ARTICLES = Path(settings.BASE_DIR) / "design/kit/prototipo/artigos"
+# Os redirecionamentos de verdade apontam para páginas importadas na Fase 11,
+# que não existem no banco de teste. Este mapa usa páginas do criar_estrutura.
+TEST_REDIRECTS = {
+    "/projects.html": "/projetos/",
+    "/projects/0-brawl-stars.html": "/projetos/brawl/",
+    "/about/": "/#sobre",
+}
 
 
 def tearDownModule():
@@ -57,7 +65,7 @@ def json_ld(html):
     return json.loads(m.group(1)) if m else None
 
 
-@override_settings(MEDIA_ROOT=MEDIA_TMP)
+@override_settings(MEDIA_ROOT=MEDIA_TMP, OLD_URL_REDIRECTS=TEST_REDIRECTS)
 class SiteTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -348,6 +356,61 @@ class SiteTests(TestCase):
                     self.assertTrue((out / name).is_file())
             self.assertFalse(list(out.rglob("original_images")))
             self.assertIn(f"Sitemap: {SITE_URL}/sitemap.xml", (out / "robots.txt").read_text())
+
+            # URLs do site antigo: página que redireciona, com canonical no endereço novo.
+            old = (out / "projects/0-brawl-stars.html").read_text()
+            self.assertIn('<meta http-equiv="refresh" content="0; url=/projetos/brawl/">', old)
+            self.assertIn(f'<link rel="canonical" href="{SITE_URL}/projetos/brawl/">', old)
+            about = (out / "about/index.html").read_text()
+            self.assertIn('content="0; url=/#sobre"', about)
+            self.assertIn(f'href="{SITE_URL}/"', about)  # canonical sem o #
+
+    def test_export_fails_on_broken_redirect(self):
+        redirects = {**TEST_REDIRECTS, "/velho.html": "/projetos/nao-existe/"}
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.static_with_css(tmp), override_settings(OLD_URL_REDIRECTS=redirects), \
+                    self.assertRaisesMessage(CommandError, "velho.html -> /projetos/nao-existe/"):
+                call_command("exportar_site", saida=str(Path(tmp) / "build"), stdout=StringIO())
+
+    def test_import_markdown(self):
+        """Passo 4 da Fase 11: os dois arquivos do kit, com todos os recursos."""
+        images_before = get_image_model().objects.count()
+        out = StringIO()
+        call_command("importar_markdown", str(KIT_ARTICLES / "all-insurance.md"),
+                     tipo="projeto", projeto="allinsurance", stdout=out)
+        page = ProjectPage.objects.get(slug="allinsurance")
+        self.assertTrue(page.has_article)
+        self.assertEqual(page.summary, "Como transformar a base de clientes do plano de saúde em uma "
+                                       "lista de ligações ordenada pela chance de compra do seguro auto.")
+        types = {block.block_type for block in page.body}
+        self.assertTrue({"text", "code", "table"} <= types, types)
+
+        # Já tem artigo: sem --atualizar, recusa; com --manter-resumo, o resumo fica.
+        with self.assertRaisesMessage(CommandError, "já tem artigo"):
+            call_command("importar_markdown", str(KIT_ARTICLES / "all-insurance.md"),
+                         tipo="projeto", projeto="allinsurance", stdout=StringIO())
+        page.summary = "Resumo do card."
+        page.save_revision().publish()
+        call_command("importar_markdown", str(KIT_ARTICLES / "all-insurance.md"), tipo="projeto",
+                     projeto="allinsurance", atualizar=True, manter_resumo=True, stdout=StringIO())
+        self.assertEqual(ProjectPage.objects.get(slug="allinsurance").summary, "Resumo do card.")
+
+        # modelo.md como post de rascunho: categoria criada, nada publicado.
+        call_command("importar_markdown", str(KIT_ARTICLES / "modelo.md"),
+                     tipo="post", rascunho=True, stdout=StringIO())
+        post = PostPage.objects.get(slug="modelo")
+        self.assertFalse(post.live)
+        self.assertEqual(post.category.name, "Guia")
+        body = post.get_latest_revision_as_object().body
+        types = [block.block_type for block in body]
+        for kind in ("text", "code", "image", "callout", "table"):
+            self.assertIn(kind, types)
+        widths = [b.value["width"] for b in body if b.block_type == "image"]
+        self.assertEqual(widths[:3], ["50", "50", "100"])  # 45%, 320 px e sem largura
+        self.assertEqual(self.client.get("/blog/modelo/").status_code, 404)
+
+        # As capas do kit já estavam no banco (criar_estrutura): reaproveitadas, sem cópia.
+        self.assertEqual(get_image_model().objects.count(), images_before)
 
     def test_export_fails_on_broken_link(self):
         self.set_body(ProjectPage.objects.get(slug="olist"), [

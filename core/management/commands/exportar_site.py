@@ -4,6 +4,7 @@ Uso: python manage.py exportar_site [--saida build]
 """
 import re
 import shutil
+from html import escape
 from pathlib import Path
 
 from django.conf import settings
@@ -43,7 +44,8 @@ class Command(BaseCommand):
         )
         self.copy_static(out)
         self.copy_media(out)
-        self.check_links(out)
+        self.write_redirects(out, site.root_url)
+        self.check_links(out)  # confere também os destinos dos redirecionamentos
         self.stdout.write(self.style.SUCCESS(f"{len(urls)} páginas exportadas para {out}"))
 
     def collect_urls(self):
@@ -92,6 +94,35 @@ class Command(BaseCommand):
             shutil.copy2(src, dst)
         if missing:
             raise CommandError("Arquivos de mídia não encontrados:\n" + "\n".join(missing))
+
+    def write_redirects(self, out, root_url):
+        """Uma página por URL antiga (OLD_URL_REDIRECTS), que leva ao endereço novo.
+
+        O GitHub Pages não faz redirecionamento no servidor: o meta refresh resolve
+        no navegador e o canonical diz aos buscadores qual é o endereço que vale.
+        """
+        redirects = getattr(settings, "OLD_URL_REDIRECTS", {})
+        for old, new in redirects.items():
+            dest = out / old.lstrip("/")
+            if old.endswith("/"):
+                dest = dest / "index.html"
+            if dest.exists():
+                raise CommandError(f"O redirecionamento {old} sobrescreveria uma página do site")
+            target = escape(new)
+            canonical = escape(root_url + new.split("#")[0])
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(
+                "<!doctype html>\n"
+                '<html lang="pt-BR"><head><meta charset="utf-8">\n'
+                "<title>Página movida · Page moved</title>\n"
+                f'<meta http-equiv="refresh" content="0; url={target}">\n'
+                f'<link rel="canonical" href="{canonical}">\n'
+                '<meta name="robots" content="noindex">\n'
+                f'</head><body><p><a href="{target}">{target}</a></p></body></html>\n',
+                encoding="utf-8",
+            )
+        if redirects:
+            self.stdout.write(f"  {len(redirects)} redirecionamentos de URLs antigas")
 
     def check_links(self, out):
         """Falha se alguma página aponta para um caminho interno que não foi gerado."""

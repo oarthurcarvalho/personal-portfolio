@@ -156,3 +156,33 @@ WAGTAILLOCALIZE_MACHINE_TRANSLATOR = {
     "CLASS": "wagtail_localize.machine_translators.deepl.DeepLTranslator",
     "OPTIONS": {"AUTH_KEY": os.environ.get("DEEPL_AUTH_KEY", "")},
 }
+
+# URLs do site antigo (Jekyll) → endereço novo. O exportar_site grava, para cada
+# uma, uma página que redireciona. Termina em "/": vira <caminho>/index.html.
+_OLD_SAMPLE_POSTS = [  # posts de exemplo do tema antigo, não importados
+    "how-to-undo-your-git-failure", "what-is-version-control",
+    "do-not-go-gentle-into-that-good-night", "a-better-hello-world", "github-flow",
+    "four-lessons-after-eleven-years-in-silicon-valley", "what-the-heck-is-a-callback",
+    "clean-coding", "learn-react-js", "digital-minimalism",
+]
+OLD_URL_REDIRECTS = {
+    "/blog.html": "/blog/",
+    "/blog/tags.html": "/blog/",
+    "/blog/crisp-na-pratica.html": "/blog/crisp-na-pratica/",
+    **{f"/blog/{slug}.html": "/blog/" for slug in _OLD_SAMPLE_POSTS},
+    "/projects.html": "/projetos/",
+    "/projects/0-brawl-stars.html": "/projetos/brawl/",
+    "/projects/1-all-insurance.html": "/projetos/allinsurance/",
+    "/projects/2-2024-rossmann-predict.html": "/projetos/rossmann/",
+    "/projects/3-zomato-company.html": "/projetos/zomato/",
+    "/projects/4-wrapped-spotify.html": "/projetos/spotify/",
+    "/projects/4-vvg-on-github.html": "/projetos/",
+    "/projects/5-the-fabulous.html": "/projetos/",
+    "/about/": "/#sobre",
+    "/contact.html": "/#contato",
+    "/cv.html": "/#contato",
+    "/thanks.html": "/",
+    "/failed.html": "/",
+    "/privacy.html": "/",
+    "/cookies.html": "/",
+}
